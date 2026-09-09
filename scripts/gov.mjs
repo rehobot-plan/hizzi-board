@@ -6,7 +6,7 @@
  *     node scripts/gov.mjs --list
  *
  * ━━ 왜 있나 ━━
- * 앱 무관 도구는 층에 산다(`{층}/scripts/` · harness.md 3-7). 그런데 **부르는 자리가 층
+ * 앱 무관 도구는 층에 산다(`{층}/scripts/` · `ops-ref.md 앱별 도구`). 그런데 **부르는 자리가 층
  * 밖일 때가 흔하다** — 레인 워크트리는 `~/{앱}-wt/{id}` 라 `../scripts` 가 층이 아니고,
  * 앱 main 트리에서만 맞는 상대 경로를 규약에 적어 두면 레인에서 그대로 치는 순간 죽는다
  * (2026-08-10 에 실제로 그렇게 죽었다). 자리마다 다른 줄을 외우게 하는 대신 **한 줄로
@@ -49,9 +49,40 @@ function hasMarkers(dir) {
  * (`--git-common-dir` 가 main 것을 가리킨다). 부모를 그냥 따라가면 워크트리 컨테이너
  * (`~/{앱}-wt`)를 보게 되어 못 찾는다.
  */
+/**
+ * **손으로 준 뿌리가 빗나갔으면 그 자리에서 죽는다 — 다른 층으로 안 떨어진다.**
+ *
+ * **이 파일은 앱으로 그대로 복사되는 다리라 옆 파일을 못 부른다** (Codex 1회차 P1 · 수용).
+ * 앱 `scripts/` 에는 이 파일 하나만 사는 곳이 셋이고(`hana-church`·`insta-reply`·`hizzi-board` —
+ * 2026-09-10 실측), 거기서 `./governance-root.mjs` 를 부르면 **불러오기 단계에서 죽어 다리가
+ * 통째로 안 선다.** `projects.md` 가 「이 한 파일만 그대로 복사한다」로 세운 자리다.
+ *
+ * **그래서 같은 판정이 이 저장소에 두 벌 산다** — 여기와 `governance-root.mjs` 다.
+ * **갈라지는 것은 글자로 안 막고 걸음으로 잰다** — 되살림이 **두 문을 다 태워** 같은 종료값과
+ * 같은 글자가 나는지 본다(`probe-lock-wake` 뿌리 절). 낱개로 한쪽만 고치면 그 칸이 진다.
+ */
+function envRootOrDie() {
+  const raw = process.env.REHOBOT_GOVERNANCE_ROOT
+  // **빈 값·공백만 든 값은 지목이 아니다** — 안 준 것과 같이 본다.
+  if (typeof raw !== 'string' || !raw.trim()) return null
+  const 자리 = path.resolve(raw.trim())
+  if (hasMarkers(자리)) return 자리
+
+  const 없는것 = MARKERS.filter((m) => !fs.existsSync(path.join(자리, m)))
+  console.error('[governance-root] **가리킨 뿌리가 층이 아니다 — 여기서 멈춘다.**')
+  console.error(`  REHOBOT_GOVERNANCE_ROOT = ${JSON.stringify(raw)}`)
+  console.error(`  그 값이 가리킨 자리 — ${자리}`)
+  console.error(`  없는 표식 ${없는것.length}개 — ${없는것.join(' · ')}`)
+  console.error('  **다른 층으로 안 떨어진다** — 떨어지면 이 도구가 지목하지 않은 원장을 쓴다.')
+  console.error('  가짜 층으로 검사하려면 그 자리에 표식 둘을 먼저 세운다:')
+  console.error(`    mkdir -p ${path.join(자리, 'md/core')} && (CLAUDE.md 와 md/core/projects.md 를 만든다)`)
+  console.error('  진짜 층에서 돌리려면 REHOBOT_GOVERNANCE_ROOT 를 지운다.')
+  process.exit(2)
+}
+
 function governanceRoot() {
-  const fromEnv = process.env.REHOBOT_GOVERNANCE_ROOT
-  if (fromEnv && hasMarkers(path.resolve(fromEnv))) return path.resolve(fromEnv)
+  const 준것 = envRootOrDie()
+  if (준것) return 준것
 
   const mine = path.dirname(HERE)
   if (hasMarkers(mine)) return mine
