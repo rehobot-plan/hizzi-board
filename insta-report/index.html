@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍조이(@hongjoyful) 11월 업데이트 현황</title>
+<script src="./d3.min.js"></script>
+<style>
+:root {
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-anthropic-serif: 'Noto Serif KR', 'AppleMyungjo', Georgia, serif;
+  --color-fg: #1f1e1c; --color-fg-muted: #6b6862; --color-bg: #ffffff; --color-panel: #faf9f7; --color-border-line: #e6e3de;
+  --color-ok: #2BA084; --color-warn: #E8A33D; --color-bad: #D64545;
+  --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 18px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 18px; --cds-gap-xl: 28px;
+  --cds-pad-lg: 18px; --cds-radius: 12px;
+  --cds-chart-muted: #c9c4bc; --cds-chart-grid: #eeebe6; --cds-chart-axis: #bdb8b0; --cds-chart-reference: #9a958d;
+  --cds-text-secondary: #6b6862; --cds-surface-popover: #ffffff; --cds-border: #e0dcd5; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --color-fg: #ecebe8; --color-fg-muted: #a5a29c; --color-bg: #1c1b1a; --color-panel: #242321; --color-border-line: #3a3835;
+  --cds-chart-muted: #5b5853; --cds-chart-grid: #2f2d2b; --cds-chart-axis: #55524d; --cds-chart-reference: #8a867f;
+  --cds-text-secondary: #a5a29c; --cds-surface-popover: #2a2927; --cds-border: #3f3d3a;
+} }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.site-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; font-size: 13px; }
+.site-nav a { color: var(--color-fg); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px; }
+.site-nav a.on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.site-foot { margin-top: 32px; color: var(--color-fg-muted); font-size: 12px; }
+.dash-select { font: inherit; font-size: 12.5px; color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 5px 8px; }
+</style>
+</head><body><div id="dash-root">
+<nav class="site-nav"><a href="./" class="on">홍조이 11월 업데이트 현황</a><a href="./compare.html" class="">여성복 쇼핑몰·브랜드 비교</a></nav>
+<script>window.__DATA = {"content": [{"id": "DfLgISBj6vO", "date": "2026-11-01", "time": "10:00", "type": "릴스", "title": "하객룩 고민 끝 코디", "views": "44000", "likes": "130", "comments": "401", "url": "https://www.instagram.com/hongjoyful/reel/DfLgISBj6vO/"}, {"id": "DfO0TcTTGra", "date": "2026-11-02", "time": "16:54", "type": "릴스", "title": "니트 경량패딩 컬러별 코디", "views": "36000", "likes": "80", "comments": "159", "url": "https://www.instagram.com/hongjoyful/reel/DfO0TcTTGra/"}, {"id": "DfRGxeOT2B2", "date": "2026-11-03", "time": "14:14", "type": "릴스", "title": "어제 릴스 반응 후속 코디", "views": "51000", "likes": "158", "comments": "501", "url": "https://www.instagram.com/hongjoyful/reel/DfRGxeOT2B2/"}, {"id": "DfXfU-xTjD-", "date": "2026-11-06", "time": "01:44", "type": "릴스", "title": "POV: 생각한 30대 vs 실제 30대", "views": "72000", "likes": "193", "comments": "4", "url": "https://www.instagram.com/hongjoyful/reel/DfXfU-xTjD-/"}, {"id": "DfcJeAgzR-a", "date": "2026-11-07", "time": "21:09", "type": "릴스", "title": "POV: 추구미 100개인 일주일 코디", "views": "55000", "likes": "142", "comments": "280", "url": "https://www.instagram.com/hongjoyful/reel/DfcJeAgzR-a/"}, {"id": "Dfd5prjRiSY", "date": "2026-11-08", "time": "13:29", "type": "릴스", "title": "추운 날 코디", "views": "74000", "likes": "223", "comments": "369", "url": "https://www.instagram.com/hongjoyful/reel/Dfd5prjRiSY/"}, {"id": "DfhaWSfzUxJ", "date": "2026-11-09", "time": "22:13", "type": "릴스", "title": "차콜러버 코디", "views": "30000", "likes": "69", "comments": "124", "url": "https://www.instagram.com/hongjoyful/reel/DfhaWSfzUxJ/"}, {"id": "DfiwQgNzcrX", "date": "2026-11-10", "time": "10:43", "type": "릴스", "title": "작년부터 사랑받는 셋업", "views": "78000", "likes": "259", "comments": "1051", "url": "https://www.instagram.com/hongjoyful/reel/DfiwQgNzcrX/"}, {"id": "DfjWHLQRhpF", "date": "2026-11-10", "time": "16:14", "type": "릴스", "title": "겨울 컬러 코디", "views": "25000", "likes": "106", "comments": "117", "url": "https://www.instagram.com/hongjoyful/reel/DfjWHLQRhpF/"}, {"id": "DfkK19vT6ek", "date": "2026-11-10", "time": "23:55", "type": "릴스", "title": "내일 뭐 입지?", "views": "39000", "likes": "86", "comments": "152", "url": "https://www.instagram.com/hongjoyful/reel/DfkK19vT6ek/"}, {"id": "Dfoy8f6zAmD", "date": "2026-11-12", "time": "19:02", "type": "릴스", "title": "겨울 하객룩", "views": "88000", "likes": "236", "comments": "885", "url": "https://www.instagram.com/hongjoyful/reel/Dfoy8f6zAmD/"}, {"id": "Dfo3iOjzgVF", "date": "2026-11-12", "time": "19:42", "type": "릴스", "title": "뉴욕 편집 릴스", "views": "53000", "likes": "65", "comments": "10", "url": "https://www.instagram.com/hongjoyful/reel/Dfo3iOjzgVF/"}, {"id": "DfrJRy6TWrK", "date": "2026-11-13", "time": "16:56", "type": "릴스", "title": "신상 업데이트 코디", "views": "39000", "likes": "106", "comments": "310", "url": "https://www.instagram.com/hongjoyful/reel/DfrJRy6TWrK/"}, {"id": "DfsACRozb90", "date": "2026-11-14", "time": "00:54", "type": "릴스", "title": "하늘색 포인트 코디", "views": "45000", "likes": "197", "comments": "555", "url": "https://www.instagram.com/hongjoyful/reel/DfsACRozb90/"}, {"id": "DfuJtSWzpmb", "date": "2026-11-14", "time": "20:57", "type": "릴스", "title": "신상 컬러 코디", "views": "32000", "likes": null, "comments": "132", "url": "https://www.instagram.com/hongjoyful/reel/DfuJtSWzpmb/"}, {"id": "Df1fdXhxGkV", "date": "2026-11-17", "time": "17:22", "type": "릴스", "title": "아우터 출근룩", "views": "30000", "likes": "74", "comments": "198", "url": "https://www.instagram.com/hongjoyful/reel/Df1fdXhxGkV/"}, {"id": "Df3-JVKR_tP", "date": "2026-11-18", "time": "16:29", "type": "릴스", "title": "출근룩 후속편", "views": "54000", "likes": "196", "comments": "549", "url": "https://www.instagram.com/hongjoyful/reel/Df3-JVKR_tP/"}, {"id": "Df42Ea1zdEE", "date": "2026-11-19", "time": "00:37", "type": "릴스", "title": "뉴트럴톤 코디", "views": "26000", "likes": null, "comments": "146", "url": "https://www.instagram.com/hongjoyful/reel/Df42Ea1zdEE/"}, {"id": "Df7Wv5_T48-", "date": "2026-11-20", "time": "00:01", "type": "릴스", "title": "민경언니st 따라입기", "views": "38000", "likes": null, "comments": "283", "url": "https://www.instagram.com/hongjoyful/reel/Df7Wv5_T48-/"}, {"id": "Df8PWYSzHjR", "date": "2026-11-20", "time": "08:16", "type": "릴스", "title": "겨울 컬러 코디", "views": "37000", "likes": "151", "comments": "382", "url": "https://www.instagram.com/hongjoyful/reel/Df8PWYSzHjR/"}, {"id": "Df9KhWKRUPV", "date": "2026-11-20", "time": "16:53", "type": "릴스", "title": "차콜 겨울 하객룩", "views": "26000", "likes": "74", "comments": "168", "url": "https://www.instagram.com/hongjoyful/reel/Df9KhWKRUPV/"}, {"id": "Df-EJoBk_bc", "date": "2026-11-21", "time": "01:17", "type": "게시물", "title": "#따라입기", "views": null, "likes": "217", "comments": "1167", "url": "https://www.instagram.com/hongjoyful/p/Df-EJoBk_bc/"}, {"id": "Df_m2ZXxdmo", "date": "2026-11-21", "time": "15:39", "type": "릴스", "title": "블랙코트 코디", "views": "28000", "likes": "48", "comments": "100", "url": "https://www.instagram.com/hongjoyful/reel/Df_m2ZXxdmo/"}, {"id": "DgE6VBgR2Bx", "date": "2026-11-23", "time": "17:05", "type": "릴스", "title": "후리스 코디", "views": "86000", "likes": "299", "comments": "1073", "url": "https://www.instagram.com/hongjoyful/reel/DgE6VBgR2Bx/"}, {"id": "DgFqdlMTesm", "date": "2026-11-24", "time": "00:06", "type": "릴스", "title": "내일은 뭐 입지?", "views": "38000", "likes": "106", "comments": "335", "url": "https://www.instagram.com/hongjoyful/reel/DgFqdlMTesm/"}, {"id": "DgIVhJ5zczT", "date": "2026-11-25", "time": "01:01", "type": "릴스", "title": "살구니트 코디", "views": "37000", "likes": null, "comments": "200", "url": "https://www.instagram.com/hongjoyful/reel/DgIVhJ5zczT/"}, {"id": "DgKXZ32R_Kh", "date": "2026-11-25", "time": "19:56", "type": "릴스", "title": "160 키작녀 코디", "views": "31000", "likes": "26", "comments": "60", "url": "https://www.instagram.com/hongjoyful/reel/DgKXZ32R_Kh/"}, {"id": "DgKuE18T8Hz", "date": "2026-11-25", "time": "23:14", "type": "릴스", "title": "스토리 영상 재업로드", "views": "30000", "likes": "74", "comments": "78", "url": "https://www.instagram.com/hongjoyful/reel/DgKuE18T8Hz/"}, {"id": "DgK383cTMHD", "date": "2026-11-26", "time": "00:40", "type": "릴스", "title": "일주일 출근룩~주말룩", "views": "52000", "likes": "167", "comments": "510", "url": "https://www.instagram.com/hongjoyful/reel/DgK383cTMHD/"}, {"id": "DgMwIccTmyw", "date": "2026-11-26", "time": "18:10", "type": "릴스", "title": "주말 브런치룩", "views": "15000", "likes": "51", "comments": "75", "url": "https://www.instagram.com/hongjoyful/reel/DgMwIccTmyw/"}, {"id": "DgSLrSzTKa8", "date": "2026-11-28", "time": "20:47", "type": "릴스", "title": "스토리 코디 문의 답변", "views": "23000", "likes": "50", "comments": "61", "url": "https://www.instagram.com/hongjoyful/reel/DgSLrSzTKa8/"}], "stories": [{"id": "s01", "date": "2026-11-14", "time": "11:22", "where": "하객룩"}, {"id": "s02", "date": "2026-11-14", "time": "12:16", "where": "하객룩"}, {"id": "s03", "date": "2026-11-14", "time": "12:56", "where": "하객룩"}, {"id": "s04", "date": "2026-11-14", "time": "19:17", "where": "하객룩"}, {"id": "s05", "date": "2026-11-14", "time": "19:25", "where": "하객룩"}, {"id": "s06", "date": "2026-11-14", "time": "21:30", "where": "휴가룩"}, {"id": "s07", "date": "2026-11-14", "time": "21:41", "where": "휴가룩"}, {"id": "s08", "date": "2026-11-15", "time": "17:04", "where": "휴가룩"}, {"id": "s09", "date": "2026-11-15", "time": "17:19", "where": "휴가룩"}, {"id": "s10", "date": "2026-11-15", "time": "17:31", "where": "휴가룩"}, {"id": "s11", "date": "2026-11-16", "time": "15:52", "where": "하객룩"}, {"id": "s12", "date": "2026-11-16", "time": "15:57", "where": "하객룩"}, {"id": "s13", "date": "2026-11-16", "time": "16:00", "where": "하객룩"}, {"id": "s14", "date": "2026-11-17", "time": "18:08", "where": "출근룩"}, {"id": "s15", "date": "2026-11-17", "time": "18:54", "where": "출근룩"}, {"id": "s16", "date": "2026-11-17", "time": "19:14", "where": "출근룩"}, {"id": "s17", "date": "2026-11-17", "time": "20:33", "where": "출근룩"}, {"id": "s18", "date": "2026-11-17", "time": "21:08", "where": "하객룩"}, {"id": "s19", "date": "2026-11-17", "time": "23:43", "where": "하객룩"}, {"id": "s20", "date": "2026-11-18", "time": "00:30", "where": "하객룩"}, {"id": "s21", "date": "2026-11-18", "time": "11:47", "where": "출근룩"}, {"id": "s22", "date": "2026-11-18", "time": "18:13", "where": "하객룩"}, {"id": "s23", "date": "2026-11-18", "time": "19:11", "where": "하객룩"}, {"id": "s24", "date": "2026-11-20", "time": "14:42", "where": "출근룩"}, {"id": "s25", "date": "2026-11-20", "time": "15:18", "where": "출근룩"}, {"id": "s26", "date": "2026-11-20", "time": "17:54", "where": "출근룩"}, {"id": "s27", "date": "2026-11-20", "time": "18:59", "where": "하객룩"}, {"id": "s28", "date": "2026-11-20", "time": "19:30", "where": "출근룩"}, {"id": "s29", "date": "2026-11-20", "time": "22:19", "where": "하객룩"}, {"id": "s30", "date": "2026-11-29", "time": "19:21", "where": "현재 스토리"}], "peers": [{"handle": "slow.and", "name": "슬로우앤드", "group": "쇼핑몰·브랜드", "followers": "907000", "lifetime_posts": "10000", "nov_reels": "25", "nov_posts": "58", "window_days": "18", "uploads_per_day": "3.94", "reels_with_views": "0", "median_views": null, "avg_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "rank_followers": "1", "url": "https://www.instagram.com/slow.and/"}, {"handle": "blackup_kr", "name": "블랙업", "group": "쇼핑몰·브랜드", "followers": "343000", "lifetime_posts": "6057", "nov_reels": "7", "nov_posts": "36", "window_days": "30", "uploads_per_day": "1.43", "reels_with_views": "7", "median_views": "63000", "avg_views": "65142", "max_views": "132000", "total_views": "456000", "median_view_rate": "18.4", "rank_followers": "2", "url": "https://www.instagram.com/blackup_kr/"}, {"handle": "bohwahwa", "name": "황꿀", "group": "개인 인플루언서", "followers": "245000", "lifetime_posts": "376", "nov_reels": "15", "nov_posts": "0", "window_days": "30", "uploads_per_day": "0.5", "reels_with_views": "15", "median_views": "94000", "avg_views": "116333", "max_views": "287000", "total_views": "1745000", "median_view_rate": "38.4", "rank_followers": "3", "url": "https://www.instagram.com/bohwahwa/"}, {"handle": "hongjoyful", "name": "히찌 HIZZI (우리)", "group": "우리 계정", "followers": "200000", "lifetime_posts": "661", "nov_reels": "30", "nov_posts": "1", "window_days": "30", "uploads_per_day": "1.03", "reels_with_views": "30", "median_views": "38000", "avg_views": "43733", "max_views": "88000", "total_views": "1312000", "median_view_rate": "19.0", "rank_followers": "4", "url": "https://www.instagram.com/hongjoyful/"}, {"handle": "ouneul_look", "name": "직장인 출근룩", "group": "개인 인플루언서", "followers": "162000", "lifetime_posts": "899", "nov_reels": "0", "nov_posts": "0", "window_days": "30", "uploads_per_day": "0.0", "reels_with_views": "0", "median_views": null, "avg_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "rank_followers": "5", "url": "https://www.instagram.com/ouneul_look/"}, {"handle": "ssong___93", "name": "S_nine", "group": "쇼핑몰·브랜드", "followers": "106000", "lifetime_posts": "3172", "nov_reels": "17", "nov_posts": "28", "window_days": "30", "uploads_per_day": "1.5", "reels_with_views": "17", "median_views": "5530", "avg_views": "8493", "max_views": "36000", "total_views": "144389", "median_view_rate": "5.2", "rank_followers": "6", "url": "https://www.instagram.com/ssong___93/"}, {"handle": "66girls", "name": "육육걸즈", "group": "쇼핑몰·브랜드", "followers": "103000", "lifetime_posts": "11000", "nov_reels": "6", "nov_posts": "21", "window_days": "30", "uploads_per_day": "0.9", "reels_with_views": "6", "median_views": "6932", "avg_views": "8729", "max_views": "17000", "total_views": "52379", "median_view_rate": "6.7", "rank_followers": "7", "url": "https://www.instagram.com/66girls/"}, {"handle": "memo.gi", "name": "유어메모", "group": "쇼핑몰·브랜드", "followers": "102000", "lifetime_posts": "3594", "nov_reels": "10", "nov_posts": "18", "window_days": "30", "uploads_per_day": "0.93", "reels_with_views": "10", "median_views": "17500", "avg_views": "19700", "max_views": "33000", "total_views": "197000", "median_view_rate": "17.2", "rank_followers": "8", "url": "https://www.instagram.com/memo.gi/"}, {"handle": "aknyeoilgy", "name": "악녀일기", "group": "쇼핑몰·브랜드", "followers": "96000", "lifetime_posts": "3603", "nov_reels": "25", "nov_posts": "55", "window_days": "27", "uploads_per_day": "2.93", "reels_with_views": "25", "median_views": "24000", "avg_views": "33285", "max_views": "113000", "total_views": "832147", "median_view_rate": "25.0", "rank_followers": "9", "url": "https://www.instagram.com/aknyeoilgy/"}, {"handle": "spacemoot", "name": "스페이스무트", "group": "쇼핑몰·브랜드", "followers": "91000", "lifetime_posts": "3851", "nov_reels": "6", "nov_posts": "24", "window_days": "30", "uploads_per_day": "1.0", "reels_with_views": "6", "median_views": "11000", "avg_views": "10901", "max_views": "15000", "total_views": "65407", "median_view_rate": "12.1", "rank_followers": "10", "url": "https://www.instagram.com/spacemoot/"}, {"handle": "from_yoos_", "name": "프롬유즈", "group": "쇼핑몰·브랜드", "followers": "84000", "lifetime_posts": "2372", "nov_reels": "41", "nov_posts": "25", "window_days": "30", "uploads_per_day": "2.2", "reels_with_views": "41", "median_views": "10000", "avg_views": "14661", "max_views": "38000", "total_views": "601135", "median_view_rate": "11.9", "rank_followers": "11", "url": "https://www.instagram.com/from_yoos_/"}, {"handle": "daily__oe", "name": "영이", "group": "개인 인플루언서", "followers": "71000", "lifetime_posts": "727", "nov_reels": "2", "nov_posts": "3", "window_days": "30", "uploads_per_day": "0.17", "reels_with_views": "2", "median_views": "50000", "avg_views": "50000", "max_views": "54000", "total_views": "100000", "median_view_rate": "70.4", "rank_followers": "12", "url": "https://www.instagram.com/daily__oe/"}, {"handle": "dailyjou.official", "name": "데일리쥬", "group": "쇼핑몰·브랜드", "followers": "66000", "lifetime_posts": "219", "nov_reels": "9", "nov_posts": "12", "window_days": "30", "uploads_per_day": "0.7", "reels_with_views": "9", "median_views": "3102", "avg_views": "3157", "max_views": "5103", "total_views": "28418", "median_view_rate": "4.7", "rank_followers": "13", "url": "https://www.instagram.com/dailyjou.official/"}, {"handle": "somemore_hill", "name": "썸모어힐", "group": "쇼핑몰·브랜드", "followers": "57000", "lifetime_posts": "3268", "nov_reels": "6", "nov_posts": "5", "window_days": "30", "uploads_per_day": "0.37", "reels_with_views": "6", "median_views": "32000", "avg_views": "42530", "max_views": "114000", "total_views": "255180", "median_view_rate": "56.1", "rank_followers": "14", "url": "https://www.instagram.com/somemore_hill/"}, {"handle": "jmine_j", "name": "제이마인", "group": "쇼핑몰·브랜드", "followers": "47000", "lifetime_posts": "3472", "nov_reels": "7", "nov_posts": "14", "window_days": "30", "uploads_per_day": "0.7", "reels_with_views": "7", "median_views": "3821", "avg_views": "4436", "max_views": "7158", "total_views": "31057", "median_view_rate": "8.1", "rank_followers": "15", "url": "https://www.instagram.com/jmine_j/"}, {"handle": "eune_kr", "name": "EUNE", "group": "쇼핑몰·브랜드", "followers": "14000", "lifetime_posts": "257", "nov_reels": "0", "nov_posts": "7", "window_days": "30", "uploads_per_day": "0.23", "reels_with_views": "0", "median_views": null, "avg_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "rank_followers": "16", "url": "https://www.instagram.com/eune_kr/"}, {"handle": "roromoon.official", "name": "로로문", "group": "쇼핑몰·브랜드", "followers": "14000", "lifetime_posts": "2008", "nov_reels": "26", "nov_posts": "24", "window_days": "30", "uploads_per_day": "1.67", "reels_with_views": "0", "median_views": null, "avg_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "rank_followers": "17", "url": "https://www.instagram.com/roromoon.official/"}]};</script>
+
+<script>
+window.dash = (function () {
+  const data = window.__DATA, calcs = {}, draws = {};
+  function get(id) {
+    if (data[id]) return { status: 'ok', data: data[id] };
+    const c = calcs[id];
+    if (c) { if (c.v === undefined) c.v = c.fn(...c.inputs.map((i) => get(i).data)); return { status: 'ok', data: c.v }; }
+    return { status: 'missing', data: [] };
+  }
+  function run(name) {
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      el.classList.remove('dash-skeleton');
+      try { draws[name](el); } catch (e) { console.error(name, e); }
+    });
+  }
+  return {
+    data: get,
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
+    colors: ['#E4572E', '#4C7DD1', '#9B6BD3', '#2BA084', '#E8A33D'],
+    onData: () => {}, params: () => ({}), setParams() {}, resetParams() {}, setLink() {},
+    _runAll() { Object.keys(draws).forEach(run); },
+  };
+})();
+</script>
+<style>
+.ig { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.ig h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.ig h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ig-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.ig-lede { margin: var(--cds-gap-sm) 0 0; line-height: 1.6; }
+.ig-lede b { font-variant-numeric: tabular-nums; }
+.ig-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+.ig-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.ig-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.ig-card-h { display: flex; align-items: center; gap: 8px; font-weight: var(--cds-font-weight-medium); }
+.ig-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); margin: var(--cds-gap-sm) 0; font-variant-numeric: tabular-nums; }
+.ig-big small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); margin-left: 4px; }
+.ig-dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--cds-gap-sm); margin: 0; }
+.ig-dl dt { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ig-dl dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.ig-card-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-sm) 0 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.reel { background-color: var(--ig-c-reel); }
+.dot.post { background-color: var(--ig-c-post); }
+.dot.story { background-color: var(--ig-c-story); }
+.ig-section { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.ig-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.ig-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ig-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; min-height: 360px; }
+.ig-cal-wk { text-align: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: 4px 0; }
+.ig-cal-wk.sun { color: var(--color-bad); }
+.ig-cal-d { border: 1px solid var(--color-border-line); border-radius: 6px; padding: 6px; min-height: 84px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; background: var(--color-bg); text-align: left; font: inherit; color: inherit; }
+.ig-cal-d:hover { border-color: var(--color-fg-muted); }
+.ig-cal-d.sel { outline: 2px solid var(--ig-c-reel); outline-offset: -1px; }
+.ig-cal-d.empty { opacity: .55; }
+.ig-cal-n { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.ig-chip { font-size: 11px; line-height: 1.3; border-radius: 4px; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ig-chip.reel { background-color: color-mix(in srgb, var(--ig-c-reel) 20%, transparent); }
+.ig-chip.post { background-color: color-mix(in srgb, var(--ig-c-post) 22%, transparent); }
+.ig-chip.story { background-color: color-mix(in srgb, var(--ig-c-story) 22%, transparent); }
+.ig-cal-v { margin-top: auto; font-size: 11px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .ig-chip .lbl { display: none; } .ig-cal-d { min-height: 70px; padding: 4px; } }
+.ig-tabs { display: flex; gap: 6px; margin-bottom: var(--cds-gap-sm); flex-wrap: wrap; }
+.ig-tab { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.ig-tab[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.ig-chart { position: relative; min-height: 260px; }
+.ig-chart svg { display: block; width: 100%; }
+.ig-chart text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.ig-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 8px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.ig-tip .t { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.ig-tip .r { display: flex; gap: 6px; align-items: center; color: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.ig-rank { display: flex; flex-direction: column; gap: 6px; min-height: 200px; }
+.ig-rank-row { display: grid; grid-template-columns: minmax(110px, 38%) 1fr auto; gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
+.ig-rank-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-rank-bar { height: 14px; border-radius: 3px; background-color: var(--ig-c-reel); }
+.ig-rank-val { font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+.ig-twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.ig-tablewrap { overflow-x: auto; }
+.ig-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ig-table th, .ig-table td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); text-align: left; white-space: nowrap; }
+.ig-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ig-table .n { text-align: right; }
+.ig-table td.ttl { white-space: normal; min-width: 140px; }
+.ig-table a { color: inherit; }
+.ig-type { display: inline-flex; align-items: center; gap: 5px; }
+.ig-filter { display: flex; align-items: center; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ig-filter button { font: inherit; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.ig-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+details.ig-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+details.ig-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+.ig-ptab { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.ig-ptab[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.ig-pbars { display: flex; flex-direction: column; gap: 5px; min-height: 380px; }
+.ig-pbar-row { display: grid; grid-template-columns: minmax(96px, 30%) 1fr minmax(52px, auto); gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
+.ig-pbar-row.me { font-weight: var(--cds-font-weight-medium); }
+.ig-pbar-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ig-pbar { height: 14px; border-radius: 3px; background-color: var(--cds-chart-muted); }
+.ig-pbar-row.me .ig-pbar { background-color: var(--ig-c-reel); }
+.ig-pbar-val { font-variant-numeric: tabular-nums; text-align: right; }
+.ig-pbar-row.na .ig-pbar-val { color: var(--color-fg-muted); }
+.ig-table tr.me td { font-weight: var(--cds-font-weight-medium); background: color-mix(in srgb, var(--ig-c-reel) 10%, transparent); }
+@media print { .ig-tabs, .ig-filter button { display: none; } }
+</style>
+
+<div class="ig" id="ig">
+  <header id="top">
+    <h1>홍조이 @hongjoyful 11월 업데이트 현황</h1>
+    <p class="ig-sub">2026년 11월 1일 ~ 30일 · 11월 30일 오후 2시 기준 · 히찌 HIZZI 공식 계정</p>
+    <p class="ig-lede">11월 한 달 동안 릴스 <b data-draw="tot" data-source="totals" data-where="type=릴스" data-field="count">—</b>개, 게시물 <b data-draw="tot" data-source="totals" data-where="type=게시물" data-field="count">—</b>개, 스토리 <b data-draw="tot" data-source="totals" data-where="type=스토리" data-field="count">—</b>개(확인된 것)가 올라왔고, 가장 많이 본 콘텐츠는 11월 <b data-draw="topDay" data-source="top" data-row="0" data-field="date">—</b>일 ‘<b data-draw="topTitle" data-source="top" data-row="0" data-field="title">—</b>’(조회 <b data-draw="topViews" data-source="top" data-row="0" data-field="views">—</b>)입니다.</p>
+  </header>
+
+  <section id="cards" class="ig-cards">
+    <div class="ig-card" id="card-reel">
+      <div class="ig-card-h"><span class="dot reel"></span>릴스</div>
+      <div class="ig-big"><span data-draw="tot" data-source="totals" data-where="type=릴스" data-field="count" class="dash-skeleton">—</span><small>개</small></div>
+      <dl class="ig-dl">
+        <div><dt>조회수</dt><dd data-draw="tot" data-source="totals" data-where="type=릴스" data-field="views">—</dd></div>
+        <div><dt>좋아요</dt><dd data-draw="tot" data-source="totals" data-where="type=릴스" data-field="likes">—</dd></div>
+        <div><dt>댓글</dt><dd data-draw="tot" data-source="totals" data-where="type=릴스" data-field="comments">—</dd></div>
+      </dl>
+      <p class="ig-card-foot">좋아요 숨김 <span data-draw="tot" data-source="totals" data-where="type=릴스" data-field="hidden_likes">—</span>개는 좋아요 합계에서 빠짐</p>
+    </div>
+    <div class="ig-card" id="card-post">
+      <div class="ig-card-h"><span class="dot post"></span>게시물 (사진·캐러셀)</div>
+      <div class="ig-big"><span data-draw="tot" data-source="totals" data-where="type=게시물" data-field="count" class="dash-skeleton">—</span><small>개</small></div>
+      <dl class="ig-dl">
+        <div><dt>조회수</dt><dd>비공개</dd></div>
+        <div><dt>좋아요</dt><dd data-draw="tot" data-source="totals" data-where="type=게시물" data-field="likes">—</dd></div>
+        <div><dt>댓글</dt><dd data-draw="tot" data-source="totals" data-where="type=게시물" data-field="comments">—</dd></div>
+      </dl>
+      <p class="ig-card-foot">사진 게시물 조회수는 계정 인사이트에서만 보임</p>
+    </div>
+    <div class="ig-card" id="card-story">
+      <div class="ig-card-h"><span class="dot story"></span>스토리</div>
+      <div class="ig-big"><span data-draw="tot" data-source="totals" data-where="type=스토리" data-field="count" class="dash-skeleton">—</span><small>개 확인</small></div>
+      <dl class="ig-dl">
+        <div><dt>조회수</dt><dd>비공개</dd></div>
+        <div><dt>좋아요</dt><dd>비공개</dd></div>
+        <div><dt>답장</dt><dd>비공개</dd></div>
+      </dl>
+      <p class="ig-card-foot">하이라이트에 남은 것과 현재 스토리만 집계. 24시간 뒤 사라진 스토리는 빠짐</p>
+    </div>
+  </section>
+
+  <section class="ig-section" id="calendar">
+    <h2>달력으로 보기</h2>
+    <p class="ig-note">날짜를 누르면 아래 표가 그날 올린 것만 보여줍니다. 칸 아래 숫자는 그날 올린 릴스 조회수 합계입니다.</p>
+    <div class="ig-legend"><span><i class="dot reel"></i>릴스</span><span><i class="dot post"></i>게시물</span><span><i class="dot story"></i>스토리</span></div>
+    <div class="ig-cal" data-draw="calendar" data-source="daily"></div>
+  </section>
+
+  <section class="ig-section" id="daily-chart">
+    <h2>날짜별 반응 추이</h2>
+    <p class="ig-note">그날 올린 콘텐츠의 현재 누적 수치를 날짜별로 합쳤습니다. 막대 위에 올리면 내역이 보입니다.</p>
+    <div class="ig-tabs" role="group" aria-label="지표 선택">
+      <button type="button" class="ig-tab" data-m="views" aria-pressed="true">조회수</button>
+      <button type="button" class="ig-tab" data-m="likes" aria-pressed="false">좋아요</button>
+      <button type="button" class="ig-tab" data-m="comments" aria-pressed="false">댓글</button>
+      <button type="button" class="ig-tab" data-m="stories" aria-pressed="false">스토리 개수</button>
+    </div>
+    <div class="ig-legend"><span><i class="dot reel"></i>릴스</span><span><i class="dot post"></i>게시물</span><span><i class="dot story"></i>스토리</span></div>
+    <div class="ig-chart" data-draw="dailyChart" data-source="daily"></div>
+  </section>
+
+  <div class="ig-twocol">
+    <section class="ig-section" id="top-reels">
+      <h2>조회수 상위 릴스 10</h2>
+      <p class="ig-note">인스타그램이 ‘4.4만’처럼 반올림해 보여주는 값입니다.</p>
+      <div class="ig-rank" data-draw="rank" data-source="top"></div>
+    </section>
+    <section class="ig-section" id="engagement">
+      <h2>릴스 조회수 대비 댓글</h2>
+      <p class="ig-note">점 하나가 릴스 하나입니다. 오른쪽 위일수록 많이 보고 댓글도 많이 단 콘텐츠입니다.</p>
+      <div class="ig-chart" data-draw="scatter" data-source="content"></div>
+    </section>
+  </div>
+
+  <section class="ig-section" id="peers">
+    <h2>비슷한 여성복 계정과 비교</h2>
+    <p class="ig-note">인스타그램 검색(출근룩·하객룩·오피스룩·여성의류 쇼핑몰)과 ‘비슷한 계정’ 추천에서 고른 여성복 계정 16곳과 히찌를 11월 기준으로 똑같이 집계했습니다.</p>
+    <p class="ig-lede">비교한 <b data-draw="peerOf" data-source="peerRanks" data-where="metric=followers" data-field="of">—</b>개 계정 중 히찌는 팔로워 <b data-draw="peerRank" data-source="peerRanks" data-where="metric=followers" data-field="rank">—</b>위, 11월 릴스 총 조회수 <b data-draw="peerRank" data-source="peerRanks" data-where="metric=total_views" data-field="rank">—</b>위(조회수 공개 <b data-draw="peerOf" data-source="peerRanks" data-where="metric=total_views" data-field="of">—</b>곳 중), 릴스 1개당 조회수(중앙값) <b data-draw="peerRank" data-source="peerRanks" data-where="metric=median_views" data-field="rank">—</b>위, 11월 릴스 개수 <b data-draw="peerRank" data-source="peerRanks" data-where="metric=nov_reels" data-field="rank">—</b>위입니다.</p>
+    <div class="ig-tabs" role="group" aria-label="비교 지표 선택">
+      <button type="button" class="ig-ptab" data-pm="total_views" aria-pressed="true">11월 릴스 총 조회수</button>
+      <button type="button" class="ig-ptab" data-pm="median_views" aria-pressed="false">릴스 1개당 조회수</button>
+      <button type="button" class="ig-ptab" data-pm="followers" aria-pressed="false">팔로워</button>
+      <button type="button" class="ig-ptab" data-pm="median_view_rate" aria-pressed="false">팔로워 대비 조회율</button>
+      <button type="button" class="ig-ptab" data-pm="nov_reels" aria-pressed="false">11월 릴스 개수</button>
+      <button type="button" class="ig-ptab" data-pm="uploads_per_day" aria-pressed="false">하루 업로드</button>
+    </div>
+    <p class="ig-note" data-draw="peerMetricNote">—</p>
+    <div class="ig-pbars" data-draw="peerBars" data-source="peers"></div>
+    <div class="ig-tablewrap" style="margin-top: var(--cds-gap-lg)">
+      <table class="ig-table" data-source="peers" data-row-key="handle">
+        <thead><tr><th data-field="name">계정</th><th data-field="group">구분</th><th class="n" data-field="followers">팔로워</th><th class="n" data-field="nov_reels">11월 릴스</th><th class="n" data-field="nov_posts">11월 사진</th><th class="n" data-field="uploads_per_day">하루 업로드</th><th class="n" data-field="median_views">릴스 조회 중앙값</th><th class="n" data-field="max_views">최고 조회</th><th class="n" data-field="total_views">릴스 총 조회</th><th class="n" data-field="median_view_rate">조회율</th></tr></thead>
+        <tbody data-draw="peerTable"></tbody>
+      </table>
+    </div>
+    <details class="ig-foot" style="margin-top: var(--cds-gap-md)">
+      <summary>비교 기준과 한계</summary>
+      <ul>
+        <li>모두 11월 30일에 같은 개인 계정으로 각 프로필과 릴스 탭에 보이는 숫자를 모았습니다. 조회수는 인스타그램이 보여주는 반올림 값입니다.</li>
+        <li>조회율은 릴스 1개당 조회수(중앙값)를 팔로워 수로 나눈 값으로, 팔로워 밖까지 얼마나 퍼지는지 보는 지표입니다.</li>
+        <li>슬로우앤드·로로문은 릴스 조회수를 숨겨 조회수 순위에서 빠집니다. EUNE·직장인 출근룩은 11월에 릴스가 없습니다.</li>
+        <li>슬로우앤드는 11/13~30, 악녀일기는 11/4~30 구간만 확인돼 하루 업로드는 그 구간으로 계산했습니다. 프롬유즈는 11/17~19 릴스 일부가 빠졌을 수 있습니다.</li>
+        <li>좋아요·댓글은 계정마다 게시물을 하나씩 열어야 해서 이번 비교에는 넣지 않았습니다. 팔로워 수는 ‘20만’처럼 반올림된 값입니다.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="ig-section" id="table">
+    <h2>게시물·릴스 전체 목록</h2>
+    <div class="ig-filter"><span data-draw="filterLabel">—</span><button type="button" class="ig-clear" hidden>전체 보기</button></div>
+    <div class="ig-tablewrap">
+      <table class="ig-table" data-source="content" data-row-key="id">
+        <thead><tr><th data-field="date">날짜</th><th data-field="type">유형</th><th data-field="title">내용</th><th class="n" data-field="views">조회수</th><th class="n" data-field="likes">좋아요</th><th class="n" data-field="comments">댓글</th></tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ig-section" id="stories">
+    <h2>스토리 업로드 기록</h2>
+    <p class="ig-note">하이라이트(출근룩·하객룩·휴가룩)에 저장된 것과 지금 떠 있는 스토리의 업로드 시각입니다.</p>
+    <div class="ig-tablewrap">
+      <table class="ig-table" data-source="stories" data-row-key="id">
+        <thead><tr><th data-field="date">날짜</th><th data-field="time">시각</th><th data-field="where">저장 위치</th></tr></thead>
+        <tbody data-draw="storyTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="ig-foot" id="notes">
+    <summary>데이터 수집 방법과 한계</summary>
+    <ul>
+      <li>11월 30일에 일반 계정으로 로그인해 프로필·릴스 탭·각 게시물 화면에 보이는 숫자를 옮겨 적었습니다.</li>
+      <li>조회수는 릴스 탭에 표시되는 반올림 값(예: 4.4만 → 44,000)입니다.</li>
+      <li>좋아요 수를 숨긴 릴스는 좋아요가 비어 있고 합계에서 빠집니다.</li>
+      <li>스토리 조회수, 사진 게시물 조회수, 도달·저장·공유 수는 계정 주인의 인사이트에서만 볼 수 있습니다.</li>
+      <li>업로드 시각은 한국 시간 기준이며, 11월 1일 0시 이전에 올라온 것은 제외했습니다.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('dash-root') || document.documentElement;
+  root.style.setProperty('--ig-c-reel', dash.colors[0]);
+  root.style.setProperty('--ig-c-post', dash.colors[1]);
+  root.style.setProperty('--ig-c-story', dash.colors[2]);
+})();
+
+window.IG = {
+  state: { metric: 'views', day: null },
+  num: (v) => (v === null || v === undefined || v === '' ? null : +v),
+  fmt: (n) => {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (Math.abs(n) >= 10000) return (Math.round(n / 1000) / 10).toString() + '만';
+    return d3.format(',')(n);
+  },
+  wk: ['일', '월', '화', '수', '목', '금', '토'],
+  dayLabel: (date) => {
+    const d = new Date(date + 'T00:00:00Z');
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' (' + ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()] + ')';
+  },
+};
+
+dash.calc('totals', {
+  inputs: ['content', 'stories'],
+  title: '유형별 합계',
+  description: '게시물·릴스·스토리별 개수와 조회수·좋아요·댓글 합계',
+  fn: (content, stories) => {
+    const v = (x) => (x === null || x === undefined || x === '' ? null : +x);
+    const agg = (t) => {
+      const c = content.filter((r) => r.type === t);
+      const s = (k) => (c.every((r) => v(r[k]) === null) ? null : c.reduce((a, r) => a + (v(r[k]) || 0), 0));
+      return { type: t, count: c.length, views: s('views'), likes: s('likes'), comments: s('comments'), hidden_likes: c.filter((r) => v(r.likes) === null).length };
+    };
+    return [agg('릴스'), agg('게시물'), { type: '스토리', count: stories.length, views: null, likes: null, comments: null, hidden_likes: 0 }];
+  },
+});
+
+dash.calc('daily', {
+  inputs: ['content', 'stories'],
+  title: '일별 집계',
+  description: '11월 날짜별 업로드 개수와 조회수·좋아요·댓글 합계',
+  fn: (content, stories) => {
+    const v = (x) => (x === null || x === undefined || x === '' ? 0 : +x);
+    const rows = [];
+    for (let d = 1; d <= 30; d++) {
+      const date = '2026-11-' + String(d).padStart(2, '0');
+      const c = content.filter((r) => r.date === date);
+      const sum = (k, t) => c.filter((r) => r.type === t).reduce((a, r) => a + v(r[k]), 0);
+      rows.push({
+        date,
+        reels: c.filter((r) => r.type === '릴스').length,
+        posts: c.filter((r) => r.type === '게시물').length,
+        stories: stories.filter((r) => r.date === date).length,
+        reel_views: sum('views', '릴스'), post_views: sum('views', '게시물'),
+        reel_likes: sum('likes', '릴스'), post_likes: sum('likes', '게시물'),
+        reel_comments: sum('comments', '릴스'), post_comments: sum('comments', '게시물'),
+      });
+    }
+    return rows;
+  },
+});
+
+dash.calc('top', {
+  inputs: ['content'],
+  title: '조회수 상위 릴스',
+  description: '조회수가 공개된 릴스 중 상위 10개',
+  fn: (content) => content
+    .filter((r) => r.views !== null && r.views !== '' && r.views !== undefined)
+    .map((r) => ({ id: r.id, date: r.date, title: r.title, views: +r.views }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 10)
+    .map((r, i) => ({ rank: i + 1, ...r })),
+});
+
+/* 숫자 카드와 문장 속 숫자 */
+dash.draw('tot', (el) => {
+  const q = dash.data('totals');
+  if (q.status !== 'loading') el.classList.remove('dash-skeleton');
+  if (q.status !== 'ok') { el.textContent = q.status === 'loading' ? '' : '—'; return; }
+  const t = decodeURIComponent((el.getAttribute('data-where') || '').split('=')[1] || '');
+  const f = el.getAttribute('data-field');
+  const row = q.data.find((r) => r.type === t);
+  const val = row ? row[f] : null;
+  el.textContent = (f === 'count' || f === 'hidden_likes') ? (val ?? '—') : IG.fmt(val);
+});
+
+dash.draw('topTitle', (el) => { const q = dash.data('top'); el.textContent = q.status === 'ok' && q.data[0] ? q.data[0].title : '—'; });
+dash.draw('topViews', (el) => { const q = dash.data('top'); el.textContent = q.status === 'ok' && q.data[0] ? IG.fmt(q.data[0].views) : '—'; });
+dash.draw('topDay', (el) => { const q = dash.data('top'); el.textContent = q.status === 'ok' && q.data[0] ? String(+q.data[0].date.slice(8)) : '—'; });
+
+/* 달력 */
+dash.draw('calendar', (el) => {
+  const q = dash.data('daily');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'ig-err' : 'ig-cal-v';
+    m.style.gridColumn = '1 / -1';
+    m.textContent = q.status === 'error' ? '달력 데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m);
+    return;
+  }
+  IG.wk.forEach((w, i) => {
+    const h = document.createElement('div');
+    h.className = 'ig-cal-wk' + (i === 0 ? ' sun' : '');
+    h.textContent = w;
+    el.appendChild(h);
+  });
+  const first = new Date('2026-11-01T00:00:00Z').getUTCDay();
+  for (let i = 0; i < first; i++) el.appendChild(document.createElement('div'));
+  q.data.forEach((r) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const total = r.reels + r.posts + r.stories;
+    b.className = 'ig-cal-d' + (total === 0 ? ' empty' : '') + (IG.state.day === r.date ? ' sel' : '');
+    b.setAttribute('data-source', 'daily');
+    b.setAttribute('data-where', 'date=' + r.date);
+    b.setAttribute('aria-label', IG.dayLabel(r.date) + ' 릴스 ' + r.reels + '개, 게시물 ' + r.posts + '개, 스토리 ' + r.stories + '개');
+    const n = document.createElement('span');
+    n.className = 'ig-cal-n';
+    n.textContent = String(+r.date.slice(8));
+    b.appendChild(n);
+    const chip = (cls, lbl, cnt, field) => {
+      if (!cnt) return;
+      const c = document.createElement('span');
+      c.className = 'ig-chip ' + cls;
+      c.setAttribute('data-source', 'daily');
+      c.setAttribute('data-where', 'date=' + r.date);
+      c.setAttribute('data-field', field);
+      const l = document.createElement('span'); l.className = 'lbl'; l.textContent = lbl + ' ';
+      c.appendChild(l);
+      c.appendChild(document.createTextNode(String(cnt)));
+      b.appendChild(c);
+    };
+    chip('reel', '릴스', r.reels, 'reels');
+    chip('post', '게시물', r.posts, 'posts');
+    chip('story', '스토리', r.stories, 'stories');
+    if (r.reel_views > 0) {
+      const v = document.createElement('span');
+      v.className = 'ig-cal-v';
+      v.setAttribute('data-source', 'daily');
+      v.setAttribute('data-where', 'date=' + r.date);
+      v.setAttribute('data-field', 'reel_views');
+      v.textContent = '▶ ' + IG.fmt(r.reel_views);
+      b.appendChild(v);
+    }
+    b.addEventListener('click', () => {
+      IG.state.day = IG.state.day === r.date ? null : r.date;
+      el.querySelectorAll('.ig-cal-d').forEach((x) => x.classList.toggle('sel', x.getAttribute('data-where') === 'date=' + IG.state.day));
+      document.querySelectorAll('.ig-clear').forEach((x) => { x.hidden = !IG.state.day; });
+      dash.draw('table'); dash.draw('storyTable'); dash.draw('filterLabel');
+    });
+    el.appendChild(b);
+  });
+});
+
+/* 날짜별 막대 그래프 */
+document.querySelectorAll('.ig-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    IG.state.metric = btn.getAttribute('data-m');
+    document.querySelectorAll('.ig-tab').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+    dash.draw('dailyChart');
+  });
+});
+
+dash.draw('dailyChart', (el) => {
+  const q = dash.data('daily');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'ig-err' : 'ig-cal-v';
+    m.textContent = q.status === 'error' ? '그래프 데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m);
+    return;
+  }
+  const metric = IG.state.metric;
+  const names = { views: '조회수', likes: '좋아요', comments: '댓글', stories: '스토리 개수' };
+  const series = metric === 'stories'
+    ? [{ key: 'stories', label: '스토리', color: 'var(--ig-c-story)' }]
+    : [{ key: 'reel_' + metric, label: '릴스', color: 'var(--ig-c-reel)' }, { key: 'post_' + metric, label: '게시물', color: 'var(--ig-c-post)' }];
+  const data = q.data;
+  const W = Math.max(280, el.clientWidth), H = 260;
+  const m = { t: 12, r: 8, b: 26, l: 46 };
+  const x = d3.scaleBand().domain(data.map((d) => d.date)).range([m.l, W - m.r]).padding(0.2);
+  const stack = d3.stack().keys(series.map((s) => s.key))(data);
+  const ymax = d3.max(data, (d) => d3.sum(series, (s) => d[s.key])) || 1;
+  const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', '11월 날짜별 ' + names[metric] + ' 막대 그래프');
+  svg.append('g').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => metric === 'stories' ? d3.format('d')(v) : IG.fmt(v)))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  const step = W < 520 ? 5 : (W < 800 ? 2 : 1);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(data.map((d) => d.date).filter((d, i) => i === 0 || (+d.slice(8)) % step === 0)).tickFormat((d) => String(+d.slice(8))).tickSize(0).tickPadding(8))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  const tip = document.createElement('div');
+  tip.className = 'ig-tip'; tip.hidden = true; el.appendChild(tip);
+  stack.forEach((layer, i) => {
+    svg.append('g').selectAll('rect').data(layer).join('rect')
+      .attr('x', (d) => x(d.data.date)).attr('width', x.bandwidth())
+      .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
+      .style('fill', series[i].color);
+  });
+  svg.append('g').selectAll('rect').data(data).join('rect')
+    .attr('x', (d) => x(d.date) - (x.step() * x.paddingInner()) / 2).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+    .on('pointermove', (ev, d) => {
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.className = 't'; t.textContent = IG.dayLabel(d.date); tip.appendChild(t);
+      series.forEach((s) => {
+        const rr = document.createElement('div'); rr.className = 'r';
+        const dot = document.createElement('i'); dot.className = 'dot'; dot.style.backgroundColor = s.color; rr.appendChild(dot);
+        rr.appendChild(document.createTextNode(s.label + ' ' + (metric === 'stories' ? d[s.key] + '개' : IG.fmt(d[s.key]))));
+        tip.appendChild(rr);
+      });
+      const cnt = document.createElement('div'); cnt.className = 'r';
+      cnt.textContent = '업로드: 릴스 ' + d.reels + ' · 게시물 ' + d.posts + ' · 스토리 ' + d.stories;
+      tip.appendChild(cnt);
+      tip.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tw) + 'px';
+      tip.style.top = Math.max(0, py - 60) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+/* 상위 10 */
+dash.draw('rank', (el) => {
+  const q = dash.data('top');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'ig-err' : 'ig-cal-v';
+    m.textContent = q.status === 'error' ? '데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m); return;
+  }
+  const max = d3.max(q.data, (d) => d.views) || 1;
+  q.data.forEach((d) => {
+    const row = document.createElement('div'); row.className = 'ig-rank-row';
+    const l = document.createElement('div'); l.className = 'ig-rank-lbl';
+    l.setAttribute('data-source', 'top'); l.setAttribute('data-where', 'rank=' + d.rank); l.setAttribute('data-field', 'title');
+    l.textContent = (+d.date.slice(5, 7)) + '/' + (+d.date.slice(8)) + ' ' + d.title;
+    const bw = document.createElement('div');
+    const b = document.createElement('div'); b.className = 'ig-rank-bar'; b.style.width = (d.views / max * 100) + '%';
+    bw.appendChild(b);
+    const v = document.createElement('div'); v.className = 'ig-rank-val';
+    v.setAttribute('data-source', 'top'); v.setAttribute('data-where', 'rank=' + d.rank); v.setAttribute('data-field', 'views');
+    v.textContent = IG.fmt(d.views);
+    row.append(l, bw, v);
+    el.appendChild(row);
+  });
+});
+
+/* 조회수 vs 댓글 산점도 */
+dash.draw('scatter', (el) => {
+  const q = dash.data('content');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'ig-err' : 'ig-cal-v';
+    m.textContent = q.status === 'error' ? '데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m); return;
+  }
+  const pts = q.data.filter((r) => IG.num(r.views) !== null).map((r) => ({ ...r, v: +r.views, c: +r.comments }));
+  const W = Math.max(260, el.clientWidth), H = 240;
+  const m = { t: 10, r: 12, b: 34, l: 46 };
+  const x = d3.scaleLinear().domain([0, d3.max(pts, (d) => d.v) || 1]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(pts, (d) => d.c) || 1]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', '릴스별 조회수와 댓글 수 산점도');
+  svg.append('g').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).ticks(W < 400 ? 3 : 5).tickFormat((v) => IG.fmt(v)))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('조회수 →');
+  svg.append('text').attr('x', m.l).attr('y', m.t + 2).attr('dx', 4).attr('dy', 8).text('댓글');
+  const tip = document.createElement('div');
+  tip.className = 'ig-tip'; tip.hidden = true; el.appendChild(tip);
+  svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', (d) => x(d.v)).attr('cy', (d) => y(d.c)).attr('r', 6)
+    .style('fill', 'var(--ig-c-reel)').style('fill-opacity', 0.75).style('stroke', 'var(--color-bg)')
+    .on('pointermove', (ev, d) => {
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.className = 't'; t.textContent = IG.dayLabel(d.date) + ' ' + d.title; tip.appendChild(t);
+      const r1 = document.createElement('div'); r1.className = 'r';
+      r1.textContent = '조회 ' + IG.fmt(d.v) + ' · 좋아요 ' + (IG.num(d.likes) === null ? '숨김' : IG.fmt(+d.likes)) + ' · 댓글 ' + IG.fmt(d.c);
+      tip.appendChild(r1);
+      tip.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tip.offsetWidth) + 'px';
+      tip.style.top = Math.max(0, py - 50) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+/* 표 */
+dash.draw('filterLabel', (el) => {
+  el.textContent = IG.state.day ? IG.dayLabel(IG.state.day) + '에 올린 것만 보는 중' : '11월 전체';
+});
+document.querySelectorAll('.ig-clear').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    IG.state.day = null;
+    btn.hidden = true;
+    document.querySelectorAll('.ig-cal-d').forEach((x) => x.classList.remove('sel'));
+    dash.draw('table'); dash.draw('storyTable'); dash.draw('filterLabel');
+  });
+});
+
+dash.draw('table', (el) => {
+  const q = dash.data('content');
+  el.replaceChildren();
+  const msg = (text, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = cls || ''; td.textContent = text; tr.appendChild(td); el.appendChild(tr); };
+  if (q.status !== 'ok') { msg(q.status === 'error' ? '목록을 불러오지 못했습니다.' : '불러오는 중…', q.status === 'error' ? 'ig-err' : ''); return; }
+  const rows = q.data.filter((r) => !IG.state.day || r.date === IG.state.day).slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  if (!rows.length) { msg('이날 올린 게시물·릴스는 없습니다.'); return; }
+  rows.forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id));
+    const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt; tr.appendChild(c); return c; };
+    td(IG.dayLabel(r.date) + ' ' + r.time);
+    const ty = td(''); const s = document.createElement('span'); s.className = 'ig-type';
+    const dot = document.createElement('i'); dot.className = 'dot ' + (r.type === '릴스' ? 'reel' : 'post'); s.appendChild(dot);
+    s.appendChild(document.createTextNode(r.type)); ty.appendChild(s);
+    const tt = td('', 'ttl');
+    if (typeof r.url === 'string' && r.url.startsWith('https://')) {
+      const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.title; tt.appendChild(a);
+    } else tt.textContent = r.title;
+    td(IG.num(r.views) === null ? '비공개' : IG.fmt(+r.views), 'n');
+    td(IG.num(r.likes) === null ? '숨김' : d3.format(',')(+r.likes), 'n');
+    td(IG.num(r.comments) === null ? '—' : d3.format(',')(+r.comments), 'n');
+    el.appendChild(tr);
+  });
+});
+
+dash.draw('storyTable', (el) => {
+  const q = dash.data('stories');
+  el.replaceChildren();
+  const msg = (text, cls) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.className = cls || ''; td.textContent = text; tr.appendChild(td); el.appendChild(tr); };
+  if (q.status !== 'ok') { msg(q.status === 'error' ? '스토리 기록을 불러오지 못했습니다.' : '불러오는 중…', q.status === 'error' ? 'ig-err' : ''); return; }
+  const rows = q.data.filter((r) => !IG.state.day || r.date === IG.state.day).slice().sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  if (!rows.length) { msg('이날 확인된 스토리는 없습니다.'); return; }
+  rows.forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id));
+    [IG.dayLabel(r.date), r.time, r.where].forEach((v) => { const c = document.createElement('td'); c.textContent = v; tr.appendChild(c); });
+    el.appendChild(tr);
+  });
+});
+
+/* 비슷한 계정 비교 */
+window.IG.pstate = { metric: 'total_views' };
+window.IG.pm = {
+  total_views: { label: '11월 릴스 총 조회수', note: '11월에 올린 릴스 조회수를 모두 더한 값입니다. 한 달 동안 릴스로 얼마나 많이 보였는지를 보여줍니다.', fmt: (v) => IG.fmt(v) },
+  median_views: { label: '릴스 1개당 조회수', note: '11월 릴스 조회수의 중앙값입니다. 릴스 한 편이 보통 얼마나 보이는지를 보여줍니다.', fmt: (v) => IG.fmt(v) },
+  followers: { label: '팔로워', note: '프로필에 표시된 팔로워 수(반올림 값)입니다.', fmt: (v) => IG.fmt(v) },
+  median_view_rate: { label: '팔로워 대비 조회율', note: '릴스 1개당 조회수를 팔로워 수로 나눈 값입니다. 높을수록 팔로워 밖으로 잘 퍼집니다.', fmt: (v) => d3.format('.1f')(v) + '%' },
+  nov_reels: { label: '11월 릴스 개수', note: '11월에 올린 릴스 수입니다.', fmt: (v) => d3.format(',')(v) + '개' },
+  uploads_per_day: { label: '하루 업로드', note: '11월 하루 평균 업로드 수(릴스+사진)입니다.', fmt: (v) => d3.format('.1f')(v) + '개' },
+};
+
+dash.calc('peerRanks', {
+  inputs: ['peers'],
+  title: '히찌 순위',
+  description: '비교 계정 가운데 히찌의 지표별 순위(값이 공개된 계정끼리)',
+  fn: (peers) => ['followers', 'total_views', 'median_views', 'nov_reels', 'uploads_per_day', 'median_view_rate'].map((k) => {
+    const vals = peers.filter((r) => r[k] !== null && r[k] !== '' && r[k] !== undefined && (k === 'followers' || k === 'uploads_per_day' || k === 'nov_reels' || +r[k] > 0))
+      .map((r) => ({ h: r.handle, v: +r[k] })).sort((a, b) => b.v - a.v);
+    const i = vals.findIndex((x) => x.h === 'hongjoyful');
+    return { metric: k, rank: i < 0 ? null : i + 1, of: vals.length };
+  }),
+});
+
+dash.draw('peerRank', (el) => {
+  const q = dash.data('peerRanks');
+  if (q.status !== 'ok') { el.textContent = '—'; return; }
+  const k = decodeURIComponent((el.getAttribute('data-where') || '').split('=')[1] || '');
+  const r = q.data.find((x) => x.metric === k);
+  el.textContent = r && r.rank ? String(r.rank) : '—';
+});
+dash.draw('peerOf', (el) => {
+  const q = dash.data('peerRanks');
+  if (q.status !== 'ok') { el.textContent = '—'; return; }
+  const k = decodeURIComponent((el.getAttribute('data-where') || '').split('=')[1] || '');
+  const r = q.data.find((x) => x.metric === k);
+  el.textContent = r ? String(r.of) : '—';
+});
+
+document.querySelectorAll('.ig-ptab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    IG.pstate.metric = btn.getAttribute('data-pm');
+    document.querySelectorAll('.ig-ptab').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+    dash.draw('peerBars'); dash.draw('peerMetricNote');
+  });
+});
+
+dash.draw('peerMetricNote', (el) => { el.textContent = IG.pm[IG.pstate.metric].note; });
+
+dash.draw('peerBars', (el) => {
+  const q = dash.data('peers');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'ig-err' : 'ig-cal-v';
+    m.textContent = q.status === 'error' ? '비교 데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m); return;
+  }
+  const k = IG.pstate.metric, spec = IG.pm[k];
+  const has = (r) => r[k] !== null && r[k] !== '' && r[k] !== undefined && !(k !== 'followers' && k !== 'nov_reels' && k !== 'uploads_per_day' && +r[k] === 0);
+  const rows = q.data.slice().sort((a, b) => (has(b) - has(a)) || (+b[k] || 0) - (+a[k] || 0));
+  const max = d3.max(rows.filter(has), (r) => +r[k]) || 1;
+  rows.forEach((r) => {
+    const row = document.createElement('div');
+    row.className = 'ig-pbar-row' + (r.handle === 'hongjoyful' ? ' me' : '') + (has(r) ? '' : ' na');
+    const l = document.createElement('div'); l.className = 'ig-pbar-lbl';
+    l.setAttribute('data-source', 'peers'); l.setAttribute('data-where', 'handle=' + encodeURIComponent(r.handle)); l.setAttribute('data-field', 'name');
+    l.textContent = r.name;
+    const bw = document.createElement('div');
+    const b = document.createElement('div'); b.className = 'ig-pbar'; b.style.width = has(r) ? Math.max(1, +r[k] / max * 100) + '%' : '0';
+    bw.appendChild(b);
+    const v = document.createElement('div'); v.className = 'ig-pbar-val';
+    if (has(r)) { v.setAttribute('data-source', 'peers'); v.setAttribute('data-where', 'handle=' + encodeURIComponent(r.handle)); v.setAttribute('data-field', k); v.textContent = spec.fmt(+r[k]); }
+    else v.textContent = (k === 'total_views' || k === 'median_views' || k === 'median_view_rate') ? (+r.nov_reels > 0 ? '숨김' : '릴스 없음') : '—';
+    row.append(l, bw, v);
+    el.appendChild(row);
+  });
+});
+
+dash.draw('peerTable', (el) => {
+  const q = dash.data('peers');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10;
+    td.className = q.status === 'error' ? 'ig-err' : ''; td.textContent = q.status === 'error' ? '비교 데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    tr.appendChild(td); el.appendChild(tr); return;
+  }
+  const n = (v) => (v === null || v === '' || v === undefined ? null : +v);
+  q.data.slice().sort((a, b) => +b.followers - +a.followers).forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.handle));
+    if (r.handle === 'hongjoyful') tr.className = 'me';
+    const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt; tr.appendChild(c); return c; };
+    const nm = td('');
+    if (typeof r.url === 'string' && r.url.startsWith('https://')) {
+      const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.name; nm.appendChild(a);
+    } else nm.textContent = r.name;
+    td(r.group);
+    td(IG.fmt(n(r.followers)), 'n');
+    td(String(n(r.nov_reels) ?? '—'), 'n');
+    td(String(n(r.nov_posts) ?? '—'), 'n');
+    td(n(r.uploads_per_day) === null ? '—' : d3.format('.1f')(n(r.uploads_per_day)), 'n');
+    const hidden = n(r.nov_reels) > 0 ? '숨김' : '—';
+    td(n(r.median_views) === null ? hidden : IG.fmt(n(r.median_views)), 'n');
+    td(n(r.max_views) === null ? hidden : IG.fmt(n(r.max_views)), 'n');
+    td(n(r.total_views) === null ? hidden : IG.fmt(n(r.total_views)), 'n');
+    td(n(r.median_view_rate) === null ? hidden : d3.format('.1f')(n(r.median_view_rate)) + '%', 'n');
+    el.appendChild(tr);
+  });
+});
+</script>
+
+<p class="site-foot">자료: 인스타그램 공개 화면(2026년 11월 30일 수집) · 히찌 HIZZI</p>
+</div>
+<script>
+const __rerun = () => dash._runAll();
+dash._runAll();
+let __t; window.addEventListener('resize', () => { clearTimeout(__t); __t = setTimeout(__rerun, 150); });
+</script>
+</body></html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여성복 쇼핑몰·브랜드 인스타그램 비교 (2026년 11월)</title>
+<script src="./d3.min.js"></script>
+<style>
+:root {
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-anthropic-serif: 'Noto Serif KR', 'AppleMyungjo', Georgia, serif;
+  --color-fg: #1f1e1c; --color-fg-muted: #6b6862; --color-bg: #ffffff; --color-panel: #faf9f7; --color-border-line: #e6e3de;
+  --color-ok: #2BA084; --color-warn: #E8A33D; --color-bad: #D64545;
+  --cds-font-size-caption: 12.5px; --cds-font-size-body: 15px; --cds-font-size-heading: 18px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 18px; --cds-gap-xl: 28px;
+  --cds-pad-lg: 18px; --cds-radius: 12px;
+  --cds-chart-muted: #c9c4bc; --cds-chart-grid: #eeebe6; --cds-chart-axis: #bdb8b0; --cds-chart-reference: #9a958d;
+  --cds-text-secondary: #6b6862; --cds-surface-popover: #ffffff; --cds-border: #e0dcd5; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --color-fg: #ecebe8; --color-fg-muted: #a5a29c; --color-bg: #1c1b1a; --color-panel: #242321; --color-border-line: #3a3835;
+  --cds-chart-muted: #5b5853; --cds-chart-grid: #2f2d2b; --cds-chart-axis: #55524d; --cds-chart-reference: #8a867f;
+  --cds-text-secondary: #a5a29c; --cds-surface-popover: #2a2927; --cds-border: #3f3d3a;
+} }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.site-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; font-size: 13px; }
+.site-nav a { color: var(--color-fg); text-decoration: none; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 5px 12px; }
+.site-nav a.on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.site-foot { margin-top: 32px; color: var(--color-fg-muted); font-size: 12px; }
+.dash-select { font: inherit; font-size: 12.5px; color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 5px 8px; }
+</style>
+</head><body><div id="dash-root">
+<nav class="site-nav"><a href="./" class="">홍조이 11월 업데이트 현황</a><a href="./compare.html" class="on">여성복 쇼핑몰·브랜드 비교</a></nav>
+<script>window.__DATA = {"malls": [{"handle": "slow.and", "name": "슬로우앤드", "is_us": "N", "focus": "데일리 베이직", "tier": "10만 이상", "followers": "907000", "nov_reels": "25", "nov_posts": "58", "uploads_per_day": "3.94", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "부분", "url": "https://www.instagram.com/slow.and/"}, {"handle": "blackup_kr", "name": "블랙업", "is_us": "N", "focus": "데일리룩", "tier": "10만 이상", "followers": "343000", "nov_reels": "7", "nov_posts": "36", "uploads_per_day": "1.43", "median_views": "63000", "max_views": "132000", "total_views": "456000", "median_view_rate": "18.4", "coverage": "전체", "url": "https://www.instagram.com/blackup_kr/"}, {"handle": "hongjoyful", "name": "히찌 HIZZI", "is_us": "Y", "focus": "출근룩·하객룩", "tier": "10만 이상", "followers": "200000", "nov_reels": "30", "nov_posts": "1", "uploads_per_day": "1.03", "median_views": "38000", "max_views": "88000", "total_views": "1312000", "median_view_rate": "19.0", "coverage": "전체", "url": "https://www.instagram.com/hongjoyful/"}, {"handle": "attrangs_official", "name": "아뜨랑스", "is_us": "N", "focus": "자체제작 페미닌", "tier": "10만 이상", "followers": "170000", "nov_reels": "13", "nov_posts": "19", "uploads_per_day": "1.07", "median_views": "6560", "max_views": "10000", "total_views": "92557", "median_view_rate": "3.9", "coverage": "전체", "url": "https://www.instagram.com/attrangs_official/"}, {"handle": "ssong___93", "name": "S_nine", "is_us": "N", "focus": "자체제작 데일리", "tier": "10만 이상", "followers": "106000", "nov_reels": "17", "nov_posts": "28", "uploads_per_day": "1.5", "median_views": "5530", "max_views": "36000", "total_views": "144389", "median_view_rate": "5.2", "coverage": "전체", "url": "https://www.instagram.com/ssong___93/"}, {"handle": "66girls", "name": "육육걸즈", "is_us": "N", "focus": "데일리룩", "tier": "10만 이상", "followers": "103000", "nov_reels": "6", "nov_posts": "21", "uploads_per_day": "0.9", "median_views": "6932", "max_views": "17000", "total_views": "52379", "median_view_rate": "6.7", "coverage": "전체", "url": "https://www.instagram.com/66girls/"}, {"handle": "memo.gi", "name": "유어메모", "is_us": "N", "focus": "데일리룩", "tier": "10만 이상", "followers": "102000", "nov_reels": "10", "nov_posts": "18", "uploads_per_day": "0.93", "median_views": "17500", "max_views": "33000", "total_views": "197000", "median_view_rate": "17.2", "coverage": "전체", "url": "https://www.instagram.com/memo.gi/"}, {"handle": "cherrykoko.crko", "name": "체리코코", "is_us": "N", "focus": "데일리룩", "tier": "10만 이상", "followers": "101000", "nov_reels": "7", "nov_posts": "17", "uploads_per_day": "0.8", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/cherrykoko.crko/"}, {"handle": "aknyeoilgy", "name": "악녀일기", "is_us": "N", "focus": "하객룩·출근룩", "tier": "5만~10만", "followers": "96000", "nov_reels": "25", "nov_posts": "55", "uploads_per_day": "2.93", "median_views": "24000", "max_views": "113000", "total_views": "832147", "median_view_rate": "25.0", "coverage": "부분", "url": "https://www.instagram.com/aknyeoilgy/"}, {"handle": "lovely_hotping", "name": "핫핑", "is_us": "N", "focus": "1020 데일리룩", "tier": "5만~10만", "followers": "94000", "nov_reels": "41", "nov_posts": "25", "uploads_per_day": "2.2", "median_views": "7292", "max_views": "220000", "total_views": "789819", "median_view_rate": "7.8", "coverage": "부분", "url": "https://www.instagram.com/lovely_hotping/"}, {"handle": "spacemoot", "name": "스페이스무트", "is_us": "N", "focus": "데일리룩", "tier": "5만~10만", "followers": "91000", "nov_reels": "6", "nov_posts": "24", "uploads_per_day": "1.0", "median_views": "11000", "max_views": "15000", "total_views": "65407", "median_view_rate": "12.1", "coverage": "전체", "url": "https://www.instagram.com/spacemoot/"}, {"handle": "from_yoos_", "name": "프롬유즈", "is_us": "N", "focus": "하객룩·출근룩", "tier": "5만~10만", "followers": "84000", "nov_reels": "41", "nov_posts": "25", "uploads_per_day": "2.2", "median_views": "10000", "max_views": "38000", "total_views": "601135", "median_view_rate": "11.9", "coverage": "부분", "url": "https://www.instagram.com/from_yoos_/"}, {"handle": "slowlist__", "name": "슬로우리스트", "is_us": "N", "focus": "키작녀", "tier": "5만~10만", "followers": "83000", "nov_reels": "8", "nov_posts": "32", "uploads_per_day": "1.33", "median_views": "27500", "max_views": "91000", "total_views": "296000", "median_view_rate": "33.1", "coverage": "전체", "url": "https://www.instagram.com/slowlist__/"}, {"handle": "dailyjou.official", "name": "데일리쥬", "is_us": "N", "focus": "데일리룩", "tier": "5만~10만", "followers": "66000", "nov_reels": "9", "nov_posts": "12", "uploads_per_day": "0.7", "median_views": "3102", "max_views": "5103", "total_views": "28418", "median_view_rate": "4.7", "coverage": "전체", "url": "https://www.instagram.com/dailyjou.official/"}, {"handle": "ur_dear_", "name": "유어디어", "is_us": "N", "focus": "자체제작 데일리", "tier": "5만~10만", "followers": "65000", "nov_reels": "0", "nov_posts": "5", "uploads_per_day": "0.17", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/ur_dear_/"}, {"handle": "somemore_hill", "name": "썸모어힐", "is_us": "N", "focus": "하객룩·오피스룩", "tier": "5만~10만", "followers": "57000", "nov_reels": "6", "nov_posts": "5", "uploads_per_day": "0.37", "median_views": "32000", "max_views": "114000", "total_views": "255180", "median_view_rate": "56.1", "coverage": "전체", "url": "https://www.instagram.com/somemore_hill/"}, {"handle": "romistory_com", "name": "로미스토리", "is_us": "N", "focus": "데일리룩", "tier": "5만 미만", "followers": "48000", "nov_reels": "13", "nov_posts": "20", "uploads_per_day": "1.1", "median_views": "27000", "max_views": "104000", "total_views": "459169", "median_view_rate": "56.2", "coverage": "전체", "url": "https://www.instagram.com/romistory_com/"}, {"handle": "ondayfit", "name": "온데이핏", "is_us": "N", "focus": "66~77 사이즈", "tier": "5만 미만", "followers": "48000", "nov_reels": "11", "nov_posts": "17", "uploads_per_day": "0.93", "median_views": "11000", "max_views": "30000", "total_views": "151017", "median_view_rate": "22.9", "coverage": "전체", "url": "https://www.instagram.com/ondayfit/"}, {"handle": "jmine_j", "name": "제이마인", "is_us": "N", "focus": "3040 오피스룩", "tier": "5만 미만", "followers": "47000", "nov_reels": "7", "nov_posts": "14", "uploads_per_day": "0.7", "median_views": "3821", "max_views": "7158", "total_views": "31057", "median_view_rate": "8.1", "coverage": "전체", "url": "https://www.instagram.com/jmine_j/"}, {"handle": "happiness_.ever", "name": "이버", "is_us": "N", "focus": "빅사이즈(88~99)", "tier": "5만 미만", "followers": "44000", "nov_reels": "13", "nov_posts": "1", "uploads_per_day": "0.47", "median_views": "24000", "max_views": "138000", "total_views": "485084", "median_view_rate": "54.5", "coverage": "전체", "url": "https://www.instagram.com/happiness_.ever/"}, {"handle": "gogosing_official", "name": "고고싱", "is_us": "N", "focus": "데일리룩", "tier": "5만 미만", "followers": "39000", "nov_reels": "0", "nov_posts": "2", "uploads_per_day": "0.07", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/gogosing_official/"}, {"handle": "miamasvin_official", "name": "미아마스빈", "is_us": "N", "focus": "데일리룩", "tier": "5만 미만", "followers": "30000", "nov_reels": "0", "nov_posts": "10", "uploads_per_day": "0.33", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/miamasvin_official/"}, {"handle": "153cm_leanne", "name": "르아느", "is_us": "N", "focus": "키작녀", "tier": "5만 미만", "followers": "23000", "nov_reels": "0", "nov_posts": "12", "uploads_per_day": "0.4", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/153cm_leanne/"}, {"handle": "eune_kr", "name": "EUNE", "is_us": "N", "focus": "오피스룩·하객룩", "tier": "5만 미만", "followers": "14000", "nov_reels": "0", "nov_posts": "7", "uploads_per_day": "0.23", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/eune_kr/"}, {"handle": "roromoon.official", "name": "로로문", "is_us": "N", "focus": "오피스룩·데일리", "tier": "5만 미만", "followers": "14000", "nov_reels": "26", "nov_posts": "24", "uploads_per_day": "1.67", "median_views": null, "max_views": null, "total_views": null, "median_view_rate": null, "coverage": "전체", "url": "https://www.instagram.com/roromoon.official/"}, {"handle": "kbarbie_official", "name": "김바비", "is_us": "N", "focus": "3040·골프웨어", "tier": "5만 미만", "followers": "13000", "nov_reels": "68", "nov_posts": "1", "uploads_per_day": "2.3", "median_views": "3179", "max_views": "14000", "total_views": null, "median_view_rate": "24.5", "coverage": "부분", "url": "https://www.instagram.com/kbarbie_official/"}]};</script>
+
+<script>
+window.dash = (function () {
+  const data = window.__DATA, calcs = {}, draws = {};
+  function get(id) {
+    if (data[id]) return { status: 'ok', data: data[id] };
+    const c = calcs[id];
+    if (c) { if (c.v === undefined) c.v = c.fn(...c.inputs.map((i) => get(i).data)); return { status: 'ok', data: c.v }; }
+    return { status: 'missing', data: [] };
+  }
+  function run(name) {
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      el.classList.remove('dash-skeleton');
+      try { draws[name](el); } catch (e) { console.error(name, e); }
+    });
+  }
+  return {
+    data: get,
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (name, fn) => { if (fn) draws[name] = fn; else run(name); },
+    colors: ['#E4572E', '#4C7DD1', '#9B6BD3', '#2BA084', '#E8A33D'],
+    onData: () => {}, params: () => ({}), setParams() {}, resetParams() {}, setLink() {},
+    _runAll() { Object.keys(draws).forEach(run); },
+  };
+})();
+</script>
+<style>
+.mx { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.mx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.mx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.mx-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.mx-lede { margin: var(--cds-gap-sm) 0 0; line-height: 1.7; }
+.mx-lede b { font-variant-numeric: tabular-nums; }
+.mx-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+.mx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.mx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.mx-card-h { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.mx-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); margin: var(--cds-gap-xs) 0; font-variant-numeric: tabular-nums; }
+.mx-rank { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.mx-med { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.mx-section { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.mx-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-bottom: var(--cds-gap-sm); }
+.mx-tab { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.mx-tab[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.mx-chart { position: relative; min-height: 360px; }
+.mx-chart svg { display: block; width: 100%; }
+.mx-chart text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.mx-chart text.us { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-size: 12px; }
+.mx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 8px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.mx-tip .t { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.mx-tip .r { color: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.mx-bars { display: flex; flex-direction: column; gap: 5px; min-height: 420px; }
+.mx-bar-row { display: grid; grid-template-columns: 22px minmax(90px, 28%) 1fr minmax(56px, auto); gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
+.mx-bar-row.us { font-weight: var(--cds-font-weight-medium); }
+.mx-bar-n { color: var(--color-fg-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.mx-bar-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-bar { height: 14px; border-radius: 3px; background-color: var(--cds-chart-muted); }
+.mx-bar-row.us .mx-bar { background-color: var(--mx-us); }
+.mx-bar-val { font-variant-numeric: tabular-nums; text-align: right; }
+.mx-bar-row.na .mx-bar-val { color: var(--color-fg-muted); }
+.mx-tablewrap { overflow-x: auto; }
+.mx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.mx-table th, .mx-table td { padding: 7px 8px; border-bottom: 1px solid var(--color-border-line); text-align: left; white-space: nowrap; }
+.mx-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.mx-table .n { text-align: right; }
+.mx-table a { color: inherit; }
+.mx-table tr.us td { font-weight: var(--cds-font-weight-medium); background: color-mix(in srgb, var(--mx-us) 12%, transparent); }
+.mx-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.mx-wait { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+details.mx-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+details.mx-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+@media print { .mx-controls { display: none; } }
+</style>
+
+<div class="mx" id="mx">
+  <header id="top">
+    <h1>여성복 쇼핑몰·브랜드 인스타그램 비교</h1>
+    <p class="mx-sub">2026년 11월 1일 ~ 30일 · 11월 30일 기준 · 히찌 HIZZI(@hongjoyful)와 여성복 쇼핑몰·브랜드 계정 비교</p>
+    <p class="mx-lede">비교한 <b data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="of">—</b>개 계정 가운데 히찌는 11월 릴스 총 조회수 <b data-draw="rk" data-source="ranks" data-where="metric=total_views" data-field="rank">—</b>위, 릴스 1개당 조회수 <b data-draw="rk" data-source="ranks" data-where="metric=median_views" data-field="rank">—</b>위, 팔로워 <b data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="rank">—</b>위입니다. 팔로워 대비 조회율은 <b data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="us">—</b>로 <b data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="rank">—</b>위입니다(비교군 중앙값 <b data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="median">—</b>).</p>
+  </header>
+
+  <section id="cards" class="mx-cards">
+    <div class="mx-card" id="card-total">
+      <div class="mx-card-h">11월 릴스 총 조회수</div>
+      <div class="mx-big" data-draw="rk" data-source="ranks" data-where="metric=total_views" data-field="us">—</div>
+      <div><span class="mx-rank" data-draw="rk" data-source="ranks" data-where="metric=total_views" data-field="rank">—</span>위 / <span data-draw="rk" data-source="ranks" data-where="metric=total_views" data-field="of">—</span>곳</div>
+      <div class="mx-med">비교군 중앙값 <span data-draw="rk" data-source="ranks" data-where="metric=total_views" data-field="median">—</span></div>
+    </div>
+    <div class="mx-card" id="card-median">
+      <div class="mx-card-h">릴스 1개당 조회수(중앙값)</div>
+      <div class="mx-big" data-draw="rk" data-source="ranks" data-where="metric=median_views" data-field="us">—</div>
+      <div><span class="mx-rank" data-draw="rk" data-source="ranks" data-where="metric=median_views" data-field="rank">—</span>위 / <span data-draw="rk" data-source="ranks" data-where="metric=median_views" data-field="of">—</span>곳</div>
+      <div class="mx-med">비교군 중앙값 <span data-draw="rk" data-source="ranks" data-where="metric=median_views" data-field="median">—</span></div>
+    </div>
+    <div class="mx-card" id="card-followers">
+      <div class="mx-card-h">팔로워</div>
+      <div class="mx-big" data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="us">—</div>
+      <div><span class="mx-rank" data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="rank">—</span>위 / <span data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="of">—</span>곳</div>
+      <div class="mx-med">비교군 중앙값 <span data-draw="rk" data-source="ranks" data-where="metric=followers" data-field="median">—</span></div>
+    </div>
+    <div class="mx-card" id="card-reels">
+      <div class="mx-card-h">11월 릴스 개수</div>
+      <div class="mx-big" data-draw="rk" data-source="ranks" data-where="metric=nov_reels" data-field="us">—</div>
+      <div><span class="mx-rank" data-draw="rk" data-source="ranks" data-where="metric=nov_reels" data-field="rank">—</span>위 / <span data-draw="rk" data-source="ranks" data-where="metric=nov_reels" data-field="of">—</span>곳</div>
+      <div class="mx-med">비교군 중앙값 <span data-draw="rk" data-source="ranks" data-where="metric=nov_reels" data-field="median">—</span></div>
+    </div>
+    <div class="mx-card" id="card-rate">
+      <div class="mx-card-h">팔로워 대비 조회율</div>
+      <div class="mx-big" data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="us">—</div>
+      <div><span class="mx-rank" data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="rank">—</span>위 / <span data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="of">—</span>곳</div>
+      <div class="mx-med">비교군 중앙값 <span data-draw="rk" data-source="ranks" data-where="metric=median_view_rate" data-field="median">—</span></div>
+    </div>
+  </section>
+
+  <section class="mx-section" id="map">
+    <h2>팔로워 규모 대비 릴스 조회수</h2>
+    <p class="mx-note">점 하나가 계정 하나입니다. 오른쪽일수록 팔로워가 많고, 위일수록 릴스 한 편이 많이 보입니다. 점선은 조회율 10%·50% 기준선이라, 선 위에 있을수록 팔로워 밖으로 잘 퍼지는 계정입니다. 릴스 조회수를 숨겼거나 11월 릴스가 없는 계정은 빠집니다.</p>
+    <div class="mx-chart" data-draw="scatter" data-source="malls"></div>
+  </section>
+
+  <section class="mx-section" id="ranking">
+    <h2>지표별 순위</h2>
+    <div class="mx-controls">
+      <div role="group" aria-label="지표 선택" class="mx-controls" style="margin:0">
+        <button type="button" class="mx-tab mx-m" data-m="total_views" aria-pressed="true">11월 릴스 총 조회수</button>
+        <button type="button" class="mx-tab mx-m" data-m="median_views" aria-pressed="false">릴스 1개당 조회수</button>
+        <button type="button" class="mx-tab mx-m" data-m="followers" aria-pressed="false">팔로워</button>
+        <button type="button" class="mx-tab mx-m" data-m="median_view_rate" aria-pressed="false">조회율</button>
+        <button type="button" class="mx-tab mx-m" data-m="nov_reels" aria-pressed="false">11월 릴스 개수</button>
+        <button type="button" class="mx-tab mx-m" data-m="uploads_per_day" aria-pressed="false">하루 업로드</button>
+      </div>
+      <select class="dash-select mx-tier" aria-label="팔로워 규모">
+        <option value="">전체 규모</option>
+        <option value="10만 이상">팔로워 10만 이상</option>
+        <option value="5만~10만">팔로워 5만~10만</option>
+        <option value="5만 미만">팔로워 5만 미만</option>
+      </select>
+    </div>
+    <p class="mx-note" data-draw="metricNote">—</p>
+    <div class="mx-bars" data-draw="bars" data-source="malls"></div>
+  </section>
+
+  <section class="mx-section" id="table">
+    <h2>전체 계정 목록</h2>
+    <p class="mx-note" data-draw="tableNote">—</p>
+    <div class="mx-tablewrap">
+      <table class="mx-table" data-source="malls" data-row-key="handle">
+        <thead><tr><th data-field="name">계정</th><th data-field="focus">주력 스타일</th><th class="n" data-field="followers">팔로워</th><th class="n" data-field="nov_reels">11월 릴스</th><th class="n" data-field="nov_posts">11월 사진</th><th class="n" data-field="uploads_per_day">하루 업로드</th><th class="n" data-field="median_views">릴스 조회 중앙값</th><th class="n" data-field="max_views">최고 조회</th><th class="n" data-field="total_views">릴스 총 조회</th><th class="n" data-field="median_view_rate">조회율</th></tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="mx-foot" id="notes">
+    <summary>비교 대상과 수집 방법</summary>
+    <ul>
+      <li>인스타그램 검색(출근룩·하객룩·오피스룩·여성의류 쇼핑몰·여성쇼핑몰·자체제작 여성의류·데일리룩 쇼핑몰·키작녀 쇼핑몰)과 잘 알려진 여성복 쇼핑몰 이름으로 찾은 계정 중, 팔로워 1만 명 이상이고 여성복을 파는 쇼핑몰·브랜드 계정만 남겼습니다. 개인 인플루언서와 공동구매 계정은 뺐습니다.</li>
+      <li>11월 30일에 같은 개인 계정으로 각 프로필과 릴스 탭에 보이는 숫자를 모았습니다. 팔로워와 조회수는 인스타그램이 보여주는 반올림 값입니다.</li>
+      <li>릴스 1개당 조회수는 11월 릴스 조회수의 중앙값, 조회율은 그 값을 팔로워로 나눈 값입니다. 하루 업로드는 11월 릴스와 사진 게시물을 합쳐 날짜 수로 나눴습니다.</li>
+      <li>슬로우앤드·로로문·체리코코는 릴스 조회수를 숨겨 조회수 지표에서 빠집니다. 고고싱·미아마스빈·유어디어·르아느·EUNE은 11월 릴스가 없습니다.</li>
+      <li>슬로우앤드·악녀일기·프롬유즈·핫핑·김바비는 게시물이 많아 11월 일부만 확인됐습니다. 김바비는 최근 릴스 21개로 중앙값을 냈고 총 조회수는 비워 뒀습니다.</li>
+      <li>좋아요·댓글은 계정마다 게시물을 하나씩 열어야 해서 이번 비교에 넣지 않았습니다.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('dash-root') || document.documentElement;
+  root.style.setProperty('--mx-us', dash.colors[0]);
+})();
+
+window.MX = {
+  metric: 'total_views',
+  tier: '',
+  num: (v) => (v === null || v === undefined || v === '' ? null : +v),
+  fmt: (n) => {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    if (Math.abs(n) >= 10000) return (Math.round(n / 1000) / 10).toString() + '만';
+    return d3.format(',')(Math.round(n));
+  },
+  spec: {
+    total_views: { note: '11월에 올린 릴스 조회수를 모두 더한 값입니다. 한 달 동안 릴스로 얼마나 많이 보였는지를 보여줍니다.', f: (v) => MX.fmt(v) },
+    median_views: { note: '11월 릴스 조회수의 중앙값입니다. 릴스 한 편이 보통 얼마나 보이는지를 보여줍니다.', f: (v) => MX.fmt(v) },
+    followers: { note: '프로필에 표시된 팔로워 수(반올림 값)입니다.', f: (v) => MX.fmt(v) },
+    median_view_rate: { note: '릴스 1개당 조회수를 팔로워 수로 나눈 값입니다. 높을수록 팔로워 밖으로 잘 퍼집니다.', f: (v) => d3.format('.1f')(v) + '%' },
+    nov_reels: { note: '11월에 올린 릴스 수입니다.', f: (v) => d3.format(',')(v) + '개' },
+    uploads_per_day: { note: '11월 하루 평균 업로드 수(릴스+사진)입니다.', f: (v) => d3.format('.1f')(v) + '개' },
+  },
+};
+MX.has = (r, k) => { const v = MX.num(r[k]); return v !== null && (k === 'followers' || k === 'uploads_per_day' || k === 'nov_reels' || v > 0); };
+
+dash.calc('ranks', {
+  inputs: ['malls'],
+  title: '히찌 순위와 비교군 중앙값',
+  description: '지표마다 값이 공개된 계정끼리 순위를 매기고, 히찌를 뺀 계정들의 중앙값을 구함',
+  fn: (malls) => ['followers', 'total_views', 'median_views', 'nov_reels', 'uploads_per_day', 'median_view_rate'].map((k) => {
+    const ok = (r) => { const v = r[k]; return v !== null && v !== '' && v !== undefined && (k === 'followers' || k === 'uploads_per_day' || k === 'nov_reels' || +v > 0); };
+    const vals = malls.filter(ok).map((r) => ({ h: r.handle, v: +r[k] })).sort((a, b) => b.v - a.v);
+    const i = vals.findIndex((x) => x.h === 'hongjoyful');
+    const others = vals.filter((x) => x.h !== 'hongjoyful').map((x) => x.v).sort((a, b) => a - b);
+    const mid = others.length ? (others.length % 2 ? others[(others.length - 1) / 2] : (others[others.length / 2 - 1] + others[others.length / 2]) / 2) : null;
+    return { metric: k, us: i < 0 ? null : vals[i].v, rank: i < 0 ? null : i + 1, of: vals.length, median: mid };
+  }),
+});
+
+dash.draw('rk', (el) => {
+  const q = dash.data('ranks');
+  if (q.status !== 'ok') { el.textContent = '—'; return; }
+  const k = decodeURIComponent((el.getAttribute('data-where') || '').split('=')[1] || '');
+  const f = el.getAttribute('data-field');
+  const r = q.data.find((x) => x.metric === k);
+  if (!r || r[f] === null || r[f] === undefined) { el.textContent = '—'; return; }
+  if (f === 'rank' || f === 'of') { el.textContent = String(r[f]); return; }
+  el.textContent = MX.spec[k].f(r[f]);
+});
+
+/* 산점도 */
+dash.draw('scatter', (el) => {
+  const q = dash.data('malls');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'mx-err' : 'mx-wait';
+    m.textContent = q.status === 'error' ? '데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m); return;
+  }
+  const pts = q.data.filter((r) => MX.has(r, 'median_views')).map((r) => ({ ...r, x: +r.followers, y: +r.median_views }));
+  const W = Math.max(280, el.clientWidth), H = 360;
+  const m = { t: 14, r: 16, b: 38, l: 48 };
+  const x = d3.scaleLog().domain([d3.min(pts, (d) => d.x) * 0.8, d3.max(pts, (d) => d.x) * 1.2]).range([m.l, W - m.r]);
+  const y = d3.scaleLog().domain([d3.min(pts, (d) => d.y) * 0.8, d3.max(pts, (d) => d.y) * 1.3]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', '계정별 팔로워 수와 릴스 1개당 조회수 산점도');
+  svg.append('g').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).tickValues([1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5].filter((v) => v >= y.domain()[0] && v <= y.domain()[1])).tickFormat((v) => MX.fmt(v)).tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues((W < 420 ? [1e4,1e5,1e6] : [1e4,2e4,5e4,1e5,2e5,5e5,1e6]).filter((v) => v >= x.domain()[0] && v <= x.domain()[1])).tickFormat((v) => MX.fmt(v)))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('팔로워 →');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).text('릴스 1개당 조회수');
+  const [x0, x1] = x.domain();
+  [0.1, 0.5].forEach((rate) => {
+    const a = Math.max(x0, y.domain()[0] / rate), b = Math.min(x1, y.domain()[1] / rate);
+    if (a >= b) return;
+    svg.append('line').attr('x1', x(a)).attr('y1', y(a * rate)).attr('x2', x(b)).attr('y2', y(b * rate))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 4');
+    svg.append('text').attr('x', x(b) - 4).attr('y', y(b * rate) + 14).attr('text-anchor', 'end').text('조회율 ' + (rate * 100) + '%');
+  });
+  const tip = document.createElement('div'); tip.className = 'mx-tip'; tip.hidden = true; el.appendChild(tip);
+  const g = svg.append('g');
+  g.selectAll('circle').data(pts.sort((a, b) => (a.is_us === 'Y') - (b.is_us === 'Y'))).join('circle')
+    .attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y)).attr('r', (d) => d.is_us === 'Y' ? 8 : 6)
+    .style('fill', (d) => d.is_us === 'Y' ? 'var(--mx-us)' : 'var(--cds-chart-muted)')
+    .style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
+    .on('pointermove', (ev, d) => {
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.className = 't'; t.textContent = d.name + ' · ' + d.focus; tip.appendChild(t);
+      const r1 = document.createElement('div'); r1.className = 'r';
+      r1.textContent = '팔로워 ' + MX.fmt(d.x) + ' · 릴스 1개당 ' + MX.fmt(d.y) + ' · 조회율 ' + d3.format('.1f')(+d.median_view_rate) + '%';
+      tip.appendChild(r1);
+      tip.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tip.offsetWidth) + 'px';
+      tip.style.top = Math.max(0, py - 50) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  pts.filter((d) => d.is_us === 'Y').forEach((d) => {
+    svg.append('text').attr('class', 'us').attr('x', x(d.x) + 11).attr('y', y(d.y) + 4).text(d.name);
+  });
+});
+
+/* 순위 막대 */
+document.querySelectorAll('.mx-m').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    MX.metric = btn.getAttribute('data-m');
+    document.querySelectorAll('.mx-m').forEach((x) => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
+    dash.draw('bars'); dash.draw('metricNote');
+  });
+});
+document.querySelectorAll('.mx-tier').forEach((sel) => {
+  sel.addEventListener('change', () => { MX.tier = sel.value; dash.draw('bars'); dash.draw('table'); dash.draw('tableNote'); });
+});
+dash.draw('metricNote', (el) => { el.textContent = MX.spec[MX.metric].note; });
+
+dash.draw('bars', (el) => {
+  const q = dash.data('malls');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const m = document.createElement('div');
+    m.className = q.status === 'error' ? 'mx-err' : 'mx-wait';
+    m.textContent = q.status === 'error' ? '데이터를 불러오지 못했습니다.' : '불러오는 중…';
+    el.appendChild(m); return;
+  }
+  const k = MX.metric, spec = MX.spec[k];
+  const rows = q.data.filter((r) => !MX.tier || r.tier === MX.tier || r.is_us === 'Y')
+    .slice().sort((a, b) => (MX.has(b, k) - MX.has(a, k)) || ((+b[k] || 0) - (+a[k] || 0)));
+  const max = d3.max(rows.filter((r) => MX.has(r, k)), (r) => +r[k]) || 1;
+  let n = 0;
+  rows.forEach((r) => {
+    const ok = MX.has(r, k);
+    const row = document.createElement('div');
+    row.className = 'mx-bar-row' + (r.is_us === 'Y' ? ' us' : '') + (ok ? '' : ' na');
+    const no = document.createElement('div'); no.className = 'mx-bar-n'; no.textContent = ok ? String(++n) : '';
+    const l = document.createElement('div'); l.className = 'mx-bar-lbl';
+    l.setAttribute('data-source', 'malls'); l.setAttribute('data-where', 'handle=' + encodeURIComponent(r.handle)); l.setAttribute('data-field', 'name');
+    l.textContent = r.name;
+    const bw = document.createElement('div');
+    const b = document.createElement('div'); b.className = 'mx-bar'; b.style.width = ok ? Math.max(1, +r[k] / max * 100) + '%' : '0';
+    bw.appendChild(b);
+    const v = document.createElement('div'); v.className = 'mx-bar-val';
+    if (ok) { v.setAttribute('data-source', 'malls'); v.setAttribute('data-where', 'handle=' + encodeURIComponent(r.handle)); v.setAttribute('data-field', k); v.textContent = spec.f(+r[k]); }
+    else v.textContent = (k === 'total_views' || k === 'median_views' || k === 'median_view_rate') ? (+r.nov_reels > 0 ? (k === 'total_views' && MX.has(r, 'median_views') ? '일부만 확인' : '숨김') : '릴스 없음') : '—';
+    row.append(no, l, bw, v);
+    el.appendChild(row);
+  });
+});
+
+/* 표 */
+dash.draw('tableNote', (el) => {
+  const q = dash.data('malls');
+  if (q.status !== 'ok') { el.textContent = '—'; return; }
+  const n = q.data.filter((r) => !MX.tier || r.tier === MX.tier || r.is_us === 'Y').length;
+  el.textContent = (MX.tier ? '팔로워 ' + MX.tier + ' 계정과 히찌, ' : '') + n + '개 계정 · 팔로워 많은 순 · 계정 이름을 누르면 인스타그램으로 이동합니다.';
+});
+
+dash.draw('table', (el) => {
+  const q = dash.data('malls');
+  el.replaceChildren();
+  if (q.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10;
+    td.className = q.status === 'error' ? 'mx-err' : 'mx-wait'; td.textContent = q.status === 'error' ? '목록을 불러오지 못했습니다.' : '불러오는 중…';
+    tr.appendChild(td); el.appendChild(tr); return;
+  }
+  const n = MX.num;
+  q.data.filter((r) => !MX.tier || r.tier === MX.tier || r.is_us === 'Y').slice().sort((a, b) => +b.followers - +a.followers).forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.handle));
+    if (r.is_us === 'Y') tr.className = 'us';
+    const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt; tr.appendChild(c); return c; };
+    const nm = td('');
+    if (typeof r.url === 'string' && r.url.startsWith('https://')) {
+      const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.name; nm.appendChild(a);
+    } else nm.textContent = r.name;
+    td(r.focus);
+    td(MX.fmt(n(r.followers)), 'n');
+    td(String(n(r.nov_reels) ?? '—'), 'n');
+    td(String(n(r.nov_posts) ?? '—'), 'n');
+    td(n(r.uploads_per_day) === null ? '—' : d3.format('.1f')(n(r.uploads_per_day)), 'n');
+    const miss = n(r.nov_reels) > 0 ? '숨김' : '—';
+    td(n(r.median_views) === null ? miss : MX.fmt(n(r.median_views)), 'n');
+    td(n(r.max_views) === null ? miss : MX.fmt(n(r.max_views)), 'n');
+    td(n(r.total_views) === null ? (n(r.median_views) !== null ? '일부만 확인' : miss) : MX.fmt(n(r.total_views)), 'n');
+    td(n(r.median_view_rate) === null ? miss : d3.format('.1f')(n(r.median_view_rate)) + '%', 'n');
+    el.appendChild(tr);
+  });
+});
+</script>
+
+<p class="site-foot">자료: 인스타그램 공개 화면(2026년 11월 30일 수집) · 히찌 HIZZI</p>
+</div>
+<script>
+const __rerun = () => dash._runAll();
+dash._runAll();
+let __t; window.addEventListener('resize', () => { clearTimeout(__t); __t = setTimeout(__rerun, 150); });
+</script>
+</body></html>
